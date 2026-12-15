@@ -1,0 +1,75 @@
+.. image:: https://img.shields.io/badge/licence-AGPL--3-blue.svg
+   :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
+   :alt: License: AGPL-3
+
+==============================
+School Remedial and Enrichment
+==============================
+
+Manages the remedial of the students of a school. The subject teacher makes
+a remedial from one scored line of a report card whose score is below the
+minimum score (KKM) of the subject. The remedial is confirmed and must be
+approved by the curriculum validator before it runs. While it runs, the
+teacher records the attempts of the student (date, method and score), up to
+the maximum number of attempts set on the company. The final score of the
+remedial is computed from the attempts by the rule set on the company: capped
+at the minimum score (default), the highest attempt, or the last attempt. The
+initial score is kept and never rewritten, and the result is passed when the
+final score reaches the minimum score. The score of the report card is never
+changed by a remedial.
+
+The rule and the maximum number of attempts are set per company in the
+Settings screen, in the *Remedial & Enrichment* block of the School settings.
+
+Work Instruction
+================
+
+* `Create a Remedial <docs/school_remedial/01-create.md>`_
+* `Confirm a Remedial <docs/school_remedial/02-confirm.md>`_
+* `Approve a Remedial <docs/school_remedial/03-approve.md>`_
+* `Reject a Remedial <docs/school_remedial/04-reject.md>`_
+* `Restart the Approval of a Remedial <docs/school_remedial/05-restart-approval.md>`_
+* `Record an Attempt of a Remedial <docs/school_remedial/06-record-attempt.md>`_
+* `Finish a Remedial <docs/school_remedial/07-done.md>`_
+* `Cancel a Remedial <docs/school_remedial/08-cancel.md>`_
+* `Restart a Remedial <docs/school_remedial/09-restart.md>`_
+
+
+Installation
+============
+
+To install this module, you need to:
+
+1.  Clone the branch 14.0 of the repository https://github.com/open-synergy/ssi-school-remedial-enrichment
+2.  Add the path to this repository in your configuration (addons-path)
+3.  Update the module list (Must be on developer mode)
+4.  Go to menu *Apps -> Apps -> Main Apps*
+5.  Search For *School Remedial and Enrichment*
+6.  Install the module
+
+
+Bug Tracker
+===========
+
+Bugs are tracked on `GitHub Issues
+<https://github.com/open-synergy/ssi-school-remedial-enrichment/issues>`_. In case of trouble, please
+check there if your issue has already been reported. If you spotted it first,
+help us smash it by providing detailed and welcomed feedback.
+
+
+Credits
+=======
+
+Contributors
+------------
+
+* Andhitia Rama <andhitia.r@gmail.com>
+
+Maintainer
+----------
+
+.. image:: https://simetri-sinergi.id/logo.png
+   :alt: PT. Simetri Sinergi Indonesia
+   :target: https://simetri-sinergi.id
+
+This module is maintained by the PT. Simetri Sinergi Indonesia.

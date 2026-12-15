@@ -1,0 +1,1066 @@
+# T-01: the `setup:` block replays before every scenario, so every unique
+# code and login is generated per replay, every scenario owns a fresh
+# student, subject and term, and aliases never carry over. The scenarios
+# that change the company settings restore them at their end.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "REM Grade Type"
+        code: "EVAL: 'REMGT%d' % env['school_grade_type'].search_count([])"
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "REM School"
+        code: "EVAL: 'REMSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "REM Academic Year"
+        code: "EVAL: 'REMAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create the academic term open for enrollment"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "academic_term"
+      values:
+        name: "REM Term"
+        code: "EVAL: 'REMTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: academic_year.id"
+        enrollment_state: "open"
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "REM Grade"
+        code: "EVAL: 'REMGR%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+    - step: "Create the grade class"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "grade_class"
+      values:
+        name: "REM Class"
+        code: "EVAL: 'REMCA%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+    - step: "Create the score component"
+      action: "create"
+      model: "school_score_component"
+      save_as: "component_1"
+      values:
+        name: "REM UH 1"
+        code: "EVAL: 'REMC%d' % env['school_score_component'].search_count([])"
+        category: "daily_test"
+        sequence: 10
+    - step: "Create the mid-term score component"
+      action: "create"
+      model: "school_score_component"
+      save_as: "component_pts"
+      values:
+        name: "REM PTS"
+        code: "EVAL: 'REMC%d' % env['school_score_component'].search_count([])"
+        category: "mid_term_exam"
+        sequence: 40
+    - step: "Create the mid-term report card type"
+      action: "create"
+      model: "school_report_card_type"
+      save_as: "mid_type"
+      values:
+        name: "REM Mid-Term"
+        code: "EVAL: 'REMRT%d' % env['school_report_card_type'].search_count([])"
+        term_type: "mid_term"
+        average_weight: 70.0
+        average_component_ids:
+          - - 6
+            - 0
+            - - "REC: component_1.id"
+        weight_ids:
+          - - 0
+            - 0
+            - component_id: "REC: component_pts.id"
+              weight: 30.0
+    - step: "Create the subject taught in the grade, with a minimum score of 70"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject"
+      values:
+        name: "REM Subject"
+        code: "EVAL: 'REMSJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+        minimum_score_ids:
+          - - 0
+            - 0
+            - grade_id: "REC: grade.id"
+              minimum_score: 70.0
+    - step: "Create the home address of the subject teacher"
+      action: "create"
+      model: "res.partner"
+      save_as: "subject_partner"
+      values:
+        name: "REM Subject Teacher Home Address"
+    - step: "Create the user of the subject teacher"
+      action: "create"
+      model: "res.users"
+      save_as: "subject_user"
+      values:
+        name: "REM Subject Teacher User"
+        login: "EVAL: 'rem_subject_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_remedial_enrichment.school_remedial_user_group"
+              - "REF:
+                ssi_school_remedial_enrichment.school_remedial_subject_teacher_group"
+    - step: "Create the employee of the subject teacher"
+      action: "create"
+      model: "hr.employee"
+      save_as: "subject_employee"
+      values:
+        name: "REM Subject Teacher Employee"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: subject_partner.id"
+        user_id: "REC: subject_user.id"
+    - step: "Create the subject teacher"
+      action: "create"
+      model: "school_teacher"
+      save_as: "subject_teacher"
+      values:
+        name: "REM Subject Teacher"
+        code: "EVAL: 'REMTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: subject_employee.id"
+    - step: "Create the home address of the homeroom teacher"
+      action: "create"
+      model: "res.partner"
+      save_as: "homeroom_partner"
+      values:
+        name: "REM Homeroom Teacher Home Address"
+    - step: "Create the user of the homeroom teacher"
+      action: "create"
+      model: "res.users"
+      save_as: "homeroom_user"
+      values:
+        name: "REM Homeroom Teacher User"
+        login: "EVAL: 'rem_homeroom_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_remedial_enrichment.school_remedial_viewer_group"
+              - "REF:
+                ssi_school_remedial_enrichment.school_remedial_homeroom_teacher_group"
+    - step: "Create the employee of the homeroom teacher"
+      action: "create"
+      model: "hr.employee"
+      save_as: "homeroom_employee"
+      values:
+        name: "REM Homeroom Teacher Employee"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: homeroom_partner.id"
+        user_id: "REC: homeroom_user.id"
+    - step: "Create the homeroom teacher"
+      action: "create"
+      model: "school_teacher"
+      save_as: "homeroom_teacher"
+      values:
+        name: "REM Homeroom Teacher"
+        code: "EVAL: 'REMTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: homeroom_employee.id"
+    - step: "Create the user of another subject teacher, without an employee"
+      action: "create"
+      model: "res.users"
+      save_as: "other_user"
+      values:
+        name: "REM Other Teacher User"
+        login: "EVAL: 'rem_other_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_remedial_enrichment.school_remedial_user_group"
+              - "REF:
+                ssi_school_remedial_enrichment.school_remedial_subject_teacher_group"
+    - step: "Create the user that sees the remedials of the company"
+      action: "create"
+      model: "res.users"
+      save_as: "company_user"
+      values:
+        name: "REM Company User"
+        login: "EVAL: 'rem_company_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_remedial_enrichment.school_remedial_viewer_group"
+              - "REF: ssi_school_remedial_enrichment.school_remedial_company_group"
+    - step: "Create the homeroom led by the homeroom teacher"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        teacher_id: "REC: homeroom_teacher.id"
+    - step: "Create the contact of the student"
+      action: "create"
+      model: "res.partner"
+      save_as: "student_contact"
+      values:
+        name: "REM Student Contact"
+    - step: "Create the student"
+      action: "create"
+      model: "school_student"
+      save_as: "student"
+      values:
+        name: "REM Student"
+        code: "EVAL: 'REMST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: student_contact.id"
+        school_id: "REC: school.id"
+    - step: "Create the enrollment of the student in the homeroom"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        homeroom_id: "REC: homeroom.id"
+        student_id: "REC: student.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Confirm the enrollment"
+      action: "call"
+      target: "enrollment"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the enrollment, which opens it"
+      action: "call"
+      target: "enrollment"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create the teaching assignment of the subject teacher"
+      action: "create"
+      model: "school_teaching_assignment"
+      save_as: "assignment"
+      values:
+        teacher_id: "REC: subject_teacher.id"
+        academic_term_id: "REC: academic_term.id"
+    - step: "Create the main teaching line of the subject in the homeroom"
+      action: "create"
+      model: "school_teaching_assignment_line"
+      save_as: "teaching_line"
+      values:
+        assignment_id: "REC: assignment.id"
+        homeroom_id: "REC: homeroom.id"
+        subject_id: "REC: subject.id"
+        role: "main"
+        weekly_hours: 4
+    - step: "Create the report card of the student"
+      action: "create"
+      model: "school_report_card"
+      save_as: "card"
+      values:
+        enrollment_id: "REC: enrollment.id"
+        type_id: "REC: mid_type.id"
+        print_date: 2026-12-20
+        print_city: "Jakarta"
+        user_id: "REF: base.user_admin"
+    - step: "Generate the lines of the report card"
+      action: "call"
+      target: "card"
+      method: "action_generate_lines"
+      as_user: "base.user_admin"
+      refresh: true
+    - step: "Find the line of the subject"
+      action: "search"
+      model: "school_report_card_line"
+      domain:
+        - ["report_card_id", "=", "REC: card.id"]
+        - ["subject_id", "=", "REC: subject.id"]
+      save_as: "line"
+      expect_count: 1
+    - step: "Score the line with 60, below the minimum score of 70"
+      action: "write"
+      target: "line"
+      values:
+        final_score: 60.0
+        is_scored: true
+    - step: "Create the cancel reason"
+      action: "create"
+      model: "base.cancel_reason"
+      save_as: "cancel_reason"
+      values:
+        name: "REM Cancel Reason"
+        code: "EVAL: 'REMCR%d' % env['base.cancel_reason'].search_count([])"
+
+scenarios:
+  - name: "Remedial - Create takes the data of the report card line"
+    steps:
+      - step: "Create the remedial from the report card line"
+        action: "create"
+        model: "school_remedial"
+        save_as: "rem"
+        values:
+          report_card_line_id: "REC: line.id"
+          user_id: "REF: base.user_admin"
+
+      - step: "The student, term, subject, scores and teacher are taken"
+        action: "assert"
+        target: "rem"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+          student_id:
+            type: "m2o"
+            expected: "REC: student"
+          homeroom_id:
+            type: "m2o"
+            expected: "REC: homeroom"
+          academic_term_id:
+            type: "m2o"
+            expected: "REC: academic_term"
+          academic_year_id:
+            type: "m2o"
+            expected: "REC: academic_year"
+          subject_id:
+            type: "m2o"
+            expected: "REC: subject"
+          homeroom_teacher_id:
+            type: "m2o"
+            expected: "REC: homeroom_teacher"
+          teacher_id:
+            type: "m2o"
+            expected: "REC: subject_teacher"
+          initial_score:
+            type: "value"
+            expected: 60.0
+          minimum_score:
+            type: "value"
+            expected: 70.0
+          final_score:
+            type: "value"
+            expected: 60.0
+          result:
+            type: "value"
+            expected: "not_passed"
+
+      - step: "The score of the report card line changes afterwards"
+        action: "write"
+        target: "line"
+        values:
+          final_score: 80.0
+
+      - step: "The initial score of the remedial stays frozen"
+        action: "assert"
+        target: "rem"
+        asserts:
+          initial_score:
+            type: "value"
+            expected: 60.0
+
+  - name: "Remedial - Confirm, approve and finish the workflow"
+    steps:
+      - step: "Create the remedial from the report card line"
+        action: "create"
+        model: "school_remedial"
+        save_as: "rem"
+        values:
+          report_card_line_id: "REC: line.id"
+          user_id: "REF: base.user_admin"
+
+      - step: "Record the attempt of 80 on 2026-12-07"
+        action: "create"
+        model: "school_remedial_attempt"
+        values:
+          remedial_id: "REC: rem.id"
+          date: 2026-12-07
+          method: "retest"
+          score: 80.0
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Attempts can only be recorded"
+
+      - step: "Confirm the remedial"
+        action: "call"
+        target: "rem"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the remedial, which opens it"
+        action: "call"
+        target: "rem"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Record the attempt of 80 on 2026-12-07"
+        action: "create"
+        model: "school_remedial_attempt"
+        values:
+          remedial_id: "REC: rem.id"
+          date: 2026-12-07
+          method: "retest"
+          score: 80.0
+
+      - step: "Finish the remedial"
+        action: "call"
+        target: "rem"
+        method: "action_done"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+  - name: "Remedial - Reject, restart and cancel"
+    steps:
+      - step: "Create the remedial from the report card line"
+        action: "create"
+        model: "school_remedial"
+        save_as: "rem"
+        values:
+          report_card_line_id: "REC: line.id"
+          user_id: "REF: base.user_admin"
+
+      - step: "Confirm the remedial"
+        action: "call"
+        target: "rem"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Reject the remedial"
+        action: "call"
+        target: "rem"
+        method: "action_reject_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "reject"
+
+      - step: "Restart the rejected remedial"
+        action: "call"
+        target: "rem"
+        method: "action_restart"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "Cancel the draft remedial via the wizard"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "rem"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: cancel_reason.id"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+
+  - name: "Remedial - Final score rule cap_minimum"
+    steps:
+      - step: "Set the remedial settings of the company"
+        action: "write"
+        target: "company"
+        values:
+          remedial_final_score_rule: "cap_minimum"
+          remedial_max_attempt: 0
+
+      - step: "Create the remedial from the report card line"
+        action: "create"
+        model: "school_remedial"
+        save_as: "rem"
+        values:
+          report_card_line_id: "REC: line.id"
+          user_id: "REF: base.user_admin"
+
+      - step: "Confirm the remedial"
+        action: "call"
+        target: "rem"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the remedial, which opens it"
+        action: "call"
+        target: "rem"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "The final score is 60 and the result is not_passed"
+        action: "assert"
+        target: "rem"
+        asserts:
+          final_score:
+            type: "value"
+            expected: 60.0
+          result:
+            type: "value"
+            expected: "not_passed"
+
+      - step: "Record the attempt of 50 on 2026-12-07"
+        action: "create"
+        model: "school_remedial_attempt"
+        values:
+          remedial_id: "REC: rem.id"
+          date: 2026-12-07
+          method: "retest"
+          score: 50.0
+
+      - step: "The final score is 60 and the result is not_passed"
+        action: "assert"
+        target: "rem"
+        asserts:
+          final_score:
+            type: "value"
+            expected: 60.0
+          result:
+            type: "value"
+            expected: "not_passed"
+
+      - step: "Record the attempt of 95 on 2026-12-08"
+        action: "create"
+        model: "school_remedial_attempt"
+        values:
+          remedial_id: "REC: rem.id"
+          date: 2026-12-08
+          method: "retest"
+          score: 95.0
+
+      - step: "The final score is 70 and the result is passed"
+        action: "assert"
+        target: "rem"
+        asserts:
+          final_score:
+            type: "value"
+            expected: 70.0
+          result:
+            type: "value"
+            expected: "passed"
+
+      - step: "Restore the remedial settings of the company"
+        action: "write"
+        target: "company"
+        values:
+          remedial_final_score_rule: "cap_minimum"
+          remedial_max_attempt: 3
+
+  - name: "Remedial - Final score rule highest"
+    steps:
+      - step: "Set the remedial settings of the company"
+        action: "write"
+        target: "company"
+        values:
+          remedial_final_score_rule: "highest"
+          remedial_max_attempt: 0
+
+      - step: "Create the remedial from the report card line"
+        action: "create"
+        model: "school_remedial"
+        save_as: "rem"
+        values:
+          report_card_line_id: "REC: line.id"
+          user_id: "REF: base.user_admin"
+
+      - step: "Confirm the remedial"
+        action: "call"
+        target: "rem"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the remedial, which opens it"
+        action: "call"
+        target: "rem"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Record the attempt of 50 on 2026-12-07"
+        action: "create"
+        model: "school_remedial_attempt"
+        values:
+          remedial_id: "REC: rem.id"
+          date: 2026-12-07
+          method: "retest"
+          score: 50.0
+
+      - step: "The final score is 60 and the result is not_passed"
+        action: "assert"
+        target: "rem"
+        asserts:
+          final_score:
+            type: "value"
+            expected: 60.0
+          result:
+            type: "value"
+            expected: "not_passed"
+
+      - step: "Record the attempt of 95 on 2026-12-08"
+        action: "create"
+        model: "school_remedial_attempt"
+        values:
+          remedial_id: "REC: rem.id"
+          date: 2026-12-08
+          method: "retest"
+          score: 95.0
+
+      - step: "The final score is 95 and the result is passed"
+        action: "assert"
+        target: "rem"
+        asserts:
+          final_score:
+            type: "value"
+            expected: 95.0
+          result:
+            type: "value"
+            expected: "passed"
+
+      - step: "Restore the remedial settings of the company"
+        action: "write"
+        target: "company"
+        values:
+          remedial_final_score_rule: "cap_minimum"
+          remedial_max_attempt: 3
+
+  - name: "Remedial - Final score rule last"
+    steps:
+      - step: "Set the remedial settings of the company"
+        action: "write"
+        target: "company"
+        values:
+          remedial_final_score_rule: "last"
+          remedial_max_attempt: 0
+
+      - step: "Create the remedial from the report card line"
+        action: "create"
+        model: "school_remedial"
+        save_as: "rem"
+        values:
+          report_card_line_id: "REC: line.id"
+          user_id: "REF: base.user_admin"
+
+      - step: "Confirm the remedial"
+        action: "call"
+        target: "rem"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the remedial, which opens it"
+        action: "call"
+        target: "rem"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Record the attempt of 95 on 2026-12-07"
+        action: "create"
+        model: "school_remedial_attempt"
+        values:
+          remedial_id: "REC: rem.id"
+          date: 2026-12-07
+          method: "retest"
+          score: 95.0
+
+      - step: "The final score is 95 and the result is passed"
+        action: "assert"
+        target: "rem"
+        asserts:
+          final_score:
+            type: "value"
+            expected: 95.0
+          result:
+            type: "value"
+            expected: "passed"
+
+      - step: "Record the attempt of 50 on 2026-12-08"
+        action: "create"
+        model: "school_remedial_attempt"
+        values:
+          remedial_id: "REC: rem.id"
+          date: 2026-12-08
+          method: "retest"
+          score: 50.0
+
+      - step: "The final score is 50 and the result is not_passed"
+        action: "assert"
+        target: "rem"
+        asserts:
+          final_score:
+            type: "value"
+            expected: 50.0
+          result:
+            type: "value"
+            expected: "not_passed"
+
+      - step: "Restore the remedial settings of the company"
+        action: "write"
+        target: "company"
+        values:
+          remedial_final_score_rule: "cap_minimum"
+          remedial_max_attempt: 3
+
+  - name: "Remedial - Maximum attempts of the company"
+    steps:
+      - step: "Set the remedial settings of the company"
+        action: "write"
+        target: "company"
+        values:
+          remedial_max_attempt: 2
+
+      - step: "Create the remedial from the report card line"
+        action: "create"
+        model: "school_remedial"
+        save_as: "rem"
+        values:
+          report_card_line_id: "REC: line.id"
+          user_id: "REF: base.user_admin"
+
+      - step: "Confirm the remedial"
+        action: "call"
+        target: "rem"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the remedial, which opens it"
+        action: "call"
+        target: "rem"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Record the attempt of 50 on 2026-12-07"
+        action: "create"
+        model: "school_remedial_attempt"
+        values:
+          remedial_id: "REC: rem.id"
+          date: 2026-12-07
+          method: "retest"
+          score: 50.0
+
+      - step: "Record the attempt of 55 on 2026-12-08"
+        action: "create"
+        model: "school_remedial_attempt"
+        values:
+          remedial_id: "REC: rem.id"
+          date: 2026-12-08
+          method: "retest"
+          score: 55.0
+
+      - step: "Record the attempt of 65 on 2026-12-09"
+        action: "create"
+        model: "school_remedial_attempt"
+        values:
+          remedial_id: "REC: rem.id"
+          date: 2026-12-09
+          method: "retest"
+          score: 65.0
+        expect_error:
+          type: "ValidationError"
+          message_contains: "more attempts than the maximum"
+
+      - step: "Set the remedial settings of the company"
+        action: "write"
+        target: "company"
+        values:
+          remedial_max_attempt: 0
+
+      - step: "Record the attempt of 65 on 2026-12-09"
+        action: "create"
+        model: "school_remedial_attempt"
+        values:
+          remedial_id: "REC: rem.id"
+          date: 2026-12-09
+          method: "retest"
+          score: 65.0
+
+      - step: "Record the attempt of 66 on 2026-12-10"
+        action: "create"
+        model: "school_remedial_attempt"
+        values:
+          remedial_id: "REC: rem.id"
+          date: 2026-12-10
+          method: "retest"
+          score: 66.0
+
+      - step: "Restore the remedial settings of the company"
+        action: "write"
+        target: "company"
+        values:
+          remedial_final_score_rule: "cap_minimum"
+          remedial_max_attempt: 3
+
+  - name: "Remedial - One active remedial per student, subject and term"
+    steps:
+      - step: "Create the remedial from the report card line"
+        action: "create"
+        model: "school_remedial"
+        save_as: "rem"
+        values:
+          report_card_line_id: "REC: line.id"
+          user_id: "REF: base.user_admin"
+
+      - step: "A second active remedial of the same line is rejected"
+        action: "create"
+        model: "school_remedial"
+        values:
+          report_card_line_id: "REC: line.id"
+          user_id: "REF: base.user_admin"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already has an active remedial"
+
+      - step: "Cancel the first remedial via the wizard"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "rem"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: cancel_reason.id"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+
+      - step: "Create the remedial from the report card line"
+        action: "create"
+        model: "school_remedial"
+        save_as: "rem_2"
+        values:
+          report_card_line_id: "REC: line.id"
+          user_id: "REF: base.user_admin"
+
+  - name: "Remedial - Not passed remedial needs a follow-up note to finish"
+    steps:
+      - step: "Create the remedial from the report card line"
+        action: "create"
+        model: "school_remedial"
+        save_as: "rem"
+        values:
+          report_card_line_id: "REC: line.id"
+          user_id: "REF: base.user_admin"
+
+      - step: "Confirm the remedial"
+        action: "call"
+        target: "rem"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the remedial, which opens it"
+        action: "call"
+        target: "rem"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Record the attempt of 50 on 2026-12-07"
+        action: "create"
+        model: "school_remedial_attempt"
+        values:
+          remedial_id: "REC: rem.id"
+          date: 2026-12-07
+          method: "retest"
+          score: 50.0
+
+      - step: "Finishing without the follow-up note is refused"
+        action: "call"
+        target: "rem"
+        method: "action_done"
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains: "follow-up note is empty"
+
+      - step: "Fill the follow-up note"
+        action: "write"
+        target: "rem"
+        values:
+          follow_up_note: "Needs another round"
+
+      - step: "Finish the remedial"
+        action: "call"
+        target: "rem"
+        method: "action_done"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+  - name: "Remedial - Record rules limit who sees the remedial"
+    steps:
+      - step: "Create the remedial from the report card line"
+        action: "create"
+        model: "school_remedial"
+        save_as: "rem"
+        values:
+          report_card_line_id: "REC: line.id"
+          user_id: "REF: base.user_admin"
+
+      - step: "The subject teacher of the remedial finds it"
+        action: "search"
+        model: "school_remedial"
+        as_user: "subject_user"
+        domain:
+          - ["id", "=", "REC: rem.id"]
+        save_as: "found_subject_user"
+        expect_count: 1
+
+      - step: "The homeroom teacher of the student finds it"
+        action: "search"
+        model: "school_remedial"
+        as_user: "homeroom_user"
+        domain:
+          - ["id", "=", "REC: rem.id"]
+        save_as: "found_homeroom_user"
+        expect_count: 1
+
+      - step: "The company user finds it"
+        action: "search"
+        model: "school_remedial"
+        as_user: "company_user"
+        domain:
+          - ["id", "=", "REC: rem.id"]
+        save_as: "found_company_user"
+        expect_count: 1
+
+      - step: "Another subject teacher does not find it"
+        action: "search"
+        model: "school_remedial"
+        as_user: "other_user"
+        domain:
+          - ["id", "=", "REC: rem.id"]
+        save_as: "found_other_user"
+        expect_count: 0
+
+  - name: "Remedial - Settings save the rule and the maximum to the company"
+    steps:
+      - step: "Open the Settings form and set the remedial fields"
+        action: "form"
+        model: "res.config.settings"
+        save_as: "settings"
+        values:
+          remedial_final_score_rule: "last"
+          remedial_max_attempt: 5
+
+      - step: "Apply the settings"
+        action: "call"
+        target: "settings"
+        method: "execute"
+
+      - step: "The company received the values"
+        action: "assert"
+        target: "company"
+        asserts:
+          remedial_final_score_rule:
+            type: "value"
+            expected: "last"
+          remedial_max_attempt:
+            type: "value"
+            expected: 5
+
+      - step: "Restore the remedial settings of the company"
+        action: "write"
+        target: "company"
+        values:
+          remedial_final_score_rule: "cap_minimum"
+          remedial_max_attempt: 3
