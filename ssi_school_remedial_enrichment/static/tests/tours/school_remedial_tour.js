@@ -165,17 +165,6 @@ odoo.define("ssi_school_remedial_enrichment.school_remedial_tour", function (req
                         ".ui-autocomplete .ui-menu-item a:contains(TOUR Create Subject)",
                     in_modal: false,
                 },
-                {
-                    // The subject teacher is filled from the teaching
-                    // assignment once the line is picked.
-                    content: "The teacher is filled in",
-                    trigger:
-                        ".o_field_widget[name='teacher_id']:contains(TOUR Teacher)",
-                    run: function () {
-                        // Assertion only; do not trigger the default click action.
-                    },
-                },
-
                 // Flow 5 -- Click Save.
                 {
                     content: "Save the record",
@@ -188,6 +177,16 @@ odoo.define("ssi_school_remedial_enrichment.school_remedial_tour", function (req
                     trigger:
                         ".o_statusbar_status .o_arrow_button[data-value='draft'].btn-primary",
                     extra_trigger: ".o_form_view.o_form_readonly",
+                    run: function () {
+                        // Assertion only; do not trigger the default click action.
+                    },
+                },
+                {
+                    // The subject teacher is filled in from the teaching
+                    // assignment once the line is picked.
+                    content: "The teacher is filled in",
+                    trigger:
+                        ".o_form_readonly .o_field_widget[name='teacher_id']:contains(TOUR Teacher)",
                     run: function () {
                         // Assertion only; do not trigger the default click action.
                     },
@@ -293,15 +292,15 @@ odoo.define("ssi_school_remedial_enrichment.school_remedial_tour", function (req
                         ".o_field_x2many[name='attempt_ids'] .o_field_x2many_list_row_add a",
                 },
                 {
-                    content: "Fill in the Score of the attempt",
-                    trigger: ".o_field_widget[name='score']",
-                    in_modal: true,
+                    content: "Fill in the Score of the new row",
+                    trigger: ".o_selected_row .o_field_widget[name='score']",
                     run: "text 80",
                 },
                 {
-                    content: "Click Save & Close",
-                    trigger: ".modal-footer button.btn-primary:contains(Save & Close)",
-                    in_modal: true,
+                    // Another cell of the row is clicked so the Score is
+                    // committed before the form is saved.
+                    content: "Click the Note cell to commit the Score",
+                    trigger: ".o_selected_row .o_field_widget[name='note']",
                 },
 
                 // Flow 5 -- Click Save.
@@ -314,7 +313,8 @@ odoo.define("ssi_school_remedial_enrichment.school_remedial_tour", function (req
                 // Post-Condition -- the attempt is listed.
                 {
                     content: "The attempt is listed",
-                    trigger: ".o_field_x2many[name='attempt_ids'] .o_data_row",
+                    trigger:
+                        ".o_field_x2many[name='attempt_ids'] .o_data_row:not(.o_selected_row)",
                     extra_trigger: ".o_form_view.o_form_readonly",
                     run: function () {
                         // Assertion only; do not trigger the default click action.

@@ -20,12 +20,12 @@
 2. Open the remedial to record an attempt for.
 3. Click the **Edit** button.
 4. Open the **Attempts** tab.
-5. Click **Add a line**, and fill in the attempt in the dialog:
+5. Click **Add a line**, and fill in the new row of the list:
    - **Date** _(required)_: Enter the date of the attempt. It defaults to today.
    - **Method**: Select how the attempt was done.
    - **Score** _(required)_: Enter the score of the attempt.
    - **Note**: Enter a remark about the attempt.
-6. Click **Save & Close**.
+6. Click another cell of the row to confirm the score.
 7. Click **Save**.
 
 ## Post-Condition
