@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_enrichment_view_search" model="ir.ui.view">
+    <field name="name">school_enrichment - search</field>
+    <field name="model">school_enrichment</field>
+    <field
+            name="inherit_id"
+            ref="ssi_transaction_mixin.mixin_transaction_view_search"
+        />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="student_id" />
+                <field name="subject_id" />
+                <field name="teacher_id" />
+                <field name="academic_term_id" />
+            </xpath>
+            <xpath expr="//filter[@name='grp_responsible']" position="before">
+                <filter
+                        name="group_by_student_id"
+                        string="Student"
+                        context="{'group_by': 'student_id'}"
+                    />
+                <filter
+                        name="group_by_subject_id"
+                        string="Subject"
+                        context="{'group_by': 'subject_id'}"
+                    />
+                <filter
+                        name="group_by_academic_term_id"
+                        string="Academic Term"
+                        context="{'group_by': 'academic_term_id'}"
+                    />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_enrichment_view_tree" model="ir.ui.view">
+    <field name="name">school_enrichment - tree</field>
+    <field name="model">school_enrichment</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_tree" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="date" />
+                <field name="student_id" />
+                <field name="subject_id" />
+                <field name="academic_term_id" />
+                <field name="initial_score" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_enrichment_view_form" model="ir.ui.view">
+    <field name="name">school_enrichment - form</field>
+    <field name="model">school_enrichment</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_form" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//group[@name='header_left']" position="inside">
+                <field name="date" />
+                <field name="report_card_line_id" options="{'no_create': True}" />
+                <field name="teacher_id" options="{'no_create': True}" />
+            </xpath>
+            <xpath expr="//group[@name='header_right']" position="inside">
+                <field name="student_id" />
+                <field name="homeroom_id" />
+                <field name="academic_term_id" />
+                <field name="subject_id" />
+                <field name="initial_score" />
+            </xpath>
+            <xpath expr="//page[1]" position="before">
+                <page name="enrichment" string="Enrichment">
+                    <group name="enrichment_group_1">
+                        <field name="challenge" />
+                        <field name="date_deadline" />
+                        <field name="result_note" />
+                    </group>
+                </page>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_enrichment_action" model="ir.actions.act_window">
+    <field name="name">Enrichments</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">school_enrichment</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="school_enrichment_menu"
+        name="Enrichment"
+        parent="menu_remedial_enrichment_root"
+        action="school_enrichment_action"
+        groups="school_enrichment_viewer_group"
+        sequence="20"
+    />
+</odoo>

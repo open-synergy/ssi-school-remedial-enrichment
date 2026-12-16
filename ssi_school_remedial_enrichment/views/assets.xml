@@ -13,6 +13,10 @@
                 type="text/javascript"
                 src="/ssi_school_remedial_enrichment/static/tests/tours/school_remedial_tour.js"
             />
+        <script
+                type="text/javascript"
+                src="/ssi_school_remedial_enrichment/static/tests/tours/school_enrichment_tour.js"
+            />
     </xpath>
 </template>
 </odoo>

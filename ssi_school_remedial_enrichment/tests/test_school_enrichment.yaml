@@ -1,0 +1,648 @@
+# T-01: the `setup:` block replays before every scenario, so every unique
+# code and login is generated per replay, every scenario owns a fresh
+# student, subject and term, and aliases never carry over. The scenarios
+# that change the company settings restore them at their end.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "ENR Grade Type"
+        code: "EVAL: 'ENRGT%d' % env['school_grade_type'].search_count([])"
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "ENR School"
+        code: "EVAL: 'ENRSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "ENR Academic Year"
+        code: "EVAL: 'ENRAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create the academic term open for enrollment"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "academic_term"
+      values:
+        name: "ENR Term"
+        code: "EVAL: 'ENRTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: academic_year.id"
+        enrollment_state: "open"
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "ENR Grade"
+        code: "EVAL: 'ENRGR%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+    - step: "Create the grade class"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "grade_class"
+      values:
+        name: "ENR Class"
+        code: "EVAL: 'ENRCA%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+    - step: "Create the score component"
+      action: "create"
+      model: "school_score_component"
+      save_as: "component_1"
+      values:
+        name: "ENR UH 1"
+        code: "EVAL: 'ENRC%d' % env['school_score_component'].search_count([])"
+        category: "daily_test"
+        sequence: 10
+    - step: "Create the mid-term score component"
+      action: "create"
+      model: "school_score_component"
+      save_as: "component_pts"
+      values:
+        name: "ENR PTS"
+        code: "EVAL: 'ENRC%d' % env['school_score_component'].search_count([])"
+        category: "mid_term_exam"
+        sequence: 40
+    - step: "Create the mid-term report card type"
+      action: "create"
+      model: "school_report_card_type"
+      save_as: "mid_type"
+      values:
+        name: "ENR Mid-Term"
+        code: "EVAL: 'ENRRT%d' % env['school_report_card_type'].search_count([])"
+        term_type: "mid_term"
+        average_weight: 70.0
+        average_component_ids:
+          - - 6
+            - 0
+            - - "REC: component_1.id"
+        weight_ids:
+          - - 0
+            - 0
+            - component_id: "REC: component_pts.id"
+              weight: 30.0
+    - step: "Create the subject taught in the grade, with a minimum score of 70"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject"
+      values:
+        name: "ENR Subject"
+        code: "EVAL: 'ENRSJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+        minimum_score_ids:
+          - - 0
+            - 0
+            - grade_id: "REC: grade.id"
+              minimum_score: 70.0
+    - step: "Create the home address of the subject teacher"
+      action: "create"
+      model: "res.partner"
+      save_as: "subject_partner"
+      values:
+        name: "ENR Subject Teacher Home Address"
+    - step: "Create the user of the subject teacher"
+      action: "create"
+      model: "res.users"
+      save_as: "subject_user"
+      values:
+        name: "ENR Subject Teacher User"
+        login: "EVAL: 'enr_subject_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_remedial_enrichment.school_enrichment_user_group"
+              - "REF:
+                ssi_school_remedial_enrichment.school_enrichment_subject_teacher_group"
+    - step: "Create the employee of the subject teacher"
+      action: "create"
+      model: "hr.employee"
+      save_as: "subject_employee"
+      values:
+        name: "ENR Subject Teacher Employee"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: subject_partner.id"
+        user_id: "REC: subject_user.id"
+    - step: "Create the subject teacher"
+      action: "create"
+      model: "school_teacher"
+      save_as: "subject_teacher"
+      values:
+        name: "ENR Subject Teacher"
+        code: "EVAL: 'ENRTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: subject_employee.id"
+    - step: "Create the home address of the homeroom teacher"
+      action: "create"
+      model: "res.partner"
+      save_as: "homeroom_partner"
+      values:
+        name: "ENR Homeroom Teacher Home Address"
+    - step: "Create the user of the homeroom teacher"
+      action: "create"
+      model: "res.users"
+      save_as: "homeroom_user"
+      values:
+        name: "ENR Homeroom Teacher User"
+        login: "EVAL: 'enr_homeroom_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_remedial_enrichment.school_enrichment_viewer_group"
+              - "REF:
+                ssi_school_remedial_enrichment.school_enrichment_homeroom_teacher_group"
+    - step: "Create the employee of the homeroom teacher"
+      action: "create"
+      model: "hr.employee"
+      save_as: "homeroom_employee"
+      values:
+        name: "ENR Homeroom Teacher Employee"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: homeroom_partner.id"
+        user_id: "REC: homeroom_user.id"
+    - step: "Create the homeroom teacher"
+      action: "create"
+      model: "school_teacher"
+      save_as: "homeroom_teacher"
+      values:
+        name: "ENR Homeroom Teacher"
+        code: "EVAL: 'ENRTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: homeroom_employee.id"
+    - step: "Create the user of another subject teacher, without an employee"
+      action: "create"
+      model: "res.users"
+      save_as: "other_user"
+      values:
+        name: "ENR Other Teacher User"
+        login: "EVAL: 'enr_other_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_remedial_enrichment.school_enrichment_user_group"
+              - "REF:
+                ssi_school_remedial_enrichment.school_enrichment_subject_teacher_group"
+    - step: "Create the user that sees the enrichments of the company"
+      action: "create"
+      model: "res.users"
+      save_as: "company_user"
+      values:
+        name: "ENR Company User"
+        login: "EVAL: 'enr_company_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_remedial_enrichment.school_enrichment_viewer_group"
+              - "REF: ssi_school_remedial_enrichment.school_enrichment_company_group"
+    - step: "Create the homeroom led by the homeroom teacher"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        teacher_id: "REC: homeroom_teacher.id"
+    - step: "Create the contact of the student"
+      action: "create"
+      model: "res.partner"
+      save_as: "student_contact"
+      values:
+        name: "ENR Student Contact"
+    - step: "Create the student"
+      action: "create"
+      model: "school_student"
+      save_as: "student"
+      values:
+        name: "ENR Student"
+        code: "EVAL: 'ENRST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: student_contact.id"
+        school_id: "REC: school.id"
+    - step: "Create the enrollment of the student in the homeroom"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        homeroom_id: "REC: homeroom.id"
+        student_id: "REC: student.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Confirm the enrollment"
+      action: "call"
+      target: "enrollment"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the enrollment, which opens it"
+      action: "call"
+      target: "enrollment"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create the teaching assignment of the subject teacher"
+      action: "create"
+      model: "school_teaching_assignment"
+      save_as: "assignment"
+      values:
+        teacher_id: "REC: subject_teacher.id"
+        academic_term_id: "REC: academic_term.id"
+    - step: "Create the main teaching line of the subject in the homeroom"
+      action: "create"
+      model: "school_teaching_assignment_line"
+      save_as: "teaching_line"
+      values:
+        assignment_id: "REC: assignment.id"
+        homeroom_id: "REC: homeroom.id"
+        subject_id: "REC: subject.id"
+        role: "main"
+        weekly_hours: 4
+    - step: "Create the report card of the student"
+      action: "create"
+      model: "school_report_card"
+      save_as: "card"
+      values:
+        enrollment_id: "REC: enrollment.id"
+        type_id: "REC: mid_type.id"
+        print_date: 2026-12-20
+        print_city: "Jakarta"
+        user_id: "REF: base.user_admin"
+    - step: "Generate the lines of the report card"
+      action: "call"
+      target: "card"
+      method: "action_generate_lines"
+      as_user: "base.user_admin"
+      refresh: true
+    - step: "Find the line of the subject"
+      action: "search"
+      model: "school_report_card_line"
+      domain:
+        - ["report_card_id", "=", "REC: card.id"]
+        - ["subject_id", "=", "REC: subject.id"]
+      save_as: "line"
+      expect_count: 1
+    - step: "Score the line with 95, far above the minimum score of 70"
+      action: "write"
+      target: "line"
+      values:
+        final_score: 95.0
+        is_scored: true
+    - step: "Create the cancel reason"
+      action: "create"
+      model: "base.cancel_reason"
+      save_as: "cancel_reason"
+      values:
+        name: "ENR Cancel Reason"
+        code: "EVAL: 'ENRCR%d' % env['base.cancel_reason'].search_count([])"
+
+scenarios:
+  - name: "Enrichment - Create takes the data of the report card line"
+    steps:
+      - step: "Create the enrichment from the report card line"
+        action: "create"
+        model: "school_enrichment"
+        save_as: "enr"
+        values:
+          report_card_line_id: "REC: line.id"
+          challenge: "Write a short research paper"
+          user_id: "REF: base.user_admin"
+
+      - step: "The student, term, subject, score and teacher are taken"
+        action: "assert"
+        target: "enr"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+          student_id:
+            type: "m2o"
+            expected: "REC: student"
+          homeroom_id:
+            type: "m2o"
+            expected: "REC: homeroom"
+          academic_term_id:
+            type: "m2o"
+            expected: "REC: academic_term"
+          academic_year_id:
+            type: "m2o"
+            expected: "REC: academic_year"
+          subject_id:
+            type: "m2o"
+            expected: "REC: subject"
+          homeroom_teacher_id:
+            type: "m2o"
+            expected: "REC: homeroom_teacher"
+          teacher_id:
+            type: "m2o"
+            expected: "REC: subject_teacher"
+          initial_score:
+            type: "value"
+            expected: 95.0
+
+      - step: "The score of the report card line changes afterwards"
+        action: "write"
+        target: "line"
+        values:
+          final_score: 90.0
+
+      - step: "The initial score of the enrichment stays frozen"
+        action: "assert"
+        target: "enr"
+        asserts:
+          initial_score:
+            type: "value"
+            expected: 95.0
+
+  - name: "Enrichment - Confirm, approve and finish without changing the score"
+    steps:
+      - step: "Create the enrichment from the report card line"
+        action: "create"
+        model: "school_enrichment"
+        save_as: "enr"
+        values:
+          report_card_line_id: "REC: line.id"
+          challenge: "Write a short research paper"
+          user_id: "REF: base.user_admin"
+
+      - step: "Confirm the enrichment"
+        action: "call"
+        target: "enr"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrichment as the validator, which opens it"
+        action: "call"
+        target: "enr"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Record the result note"
+        action: "write"
+        target: "enr"
+        values:
+          result_note: "The paper was submitted and presented"
+
+      - step: "Finish the enrichment"
+        action: "call"
+        target: "enr"
+        method: "action_done"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "The score of the report card line is not changed"
+        action: "assert"
+        target: "line"
+        asserts:
+          final_score:
+            type: "value"
+            expected: 95.0
+
+  - name: "Enrichment - Reject, restart and cancel"
+    steps:
+      - step: "Create the enrichment from the report card line"
+        action: "create"
+        model: "school_enrichment"
+        save_as: "enr"
+        values:
+          report_card_line_id: "REC: line.id"
+          challenge: "Write a short research paper"
+          user_id: "REF: base.user_admin"
+
+      - step: "Confirm the enrichment"
+        action: "call"
+        target: "enr"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Reject the enrichment"
+        action: "call"
+        target: "enr"
+        method: "action_reject_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "reject"
+
+      - step: "Restart the rejected enrichment"
+        action: "call"
+        target: "enr"
+        method: "action_restart"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "Cancel the draft enrichment via the wizard"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "enr"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: cancel_reason.id"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+
+  - name: "Enrichment - One active enrichment per student, subject and term"
+    steps:
+      - step: "Create the enrichment from the report card line"
+        action: "create"
+        model: "school_enrichment"
+        save_as: "enr"
+        values:
+          report_card_line_id: "REC: line.id"
+          challenge: "Write a short research paper"
+          user_id: "REF: base.user_admin"
+
+      - step: "A second active enrichment of the same line is rejected"
+        action: "create"
+        model: "school_enrichment"
+        values:
+          report_card_line_id: "REC: line.id"
+          challenge: "Solve an olympiad problem"
+          user_id: "REF: base.user_admin"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already has an active enrichment"
+
+      - step: "Cancel the first enrichment via the wizard"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "enr"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: cancel_reason.id"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+
+      - step: "A new enrichment of the same line is allowed after the cancel"
+        action: "create"
+        model: "school_enrichment"
+        save_as: "enr_2"
+        values:
+          report_card_line_id: "REC: line.id"
+          challenge: "Solve an olympiad problem"
+          user_id: "REF: base.user_admin"
+
+  - name: "Enrichment - Finishing needs a result note"
+    steps:
+      - step: "Create the enrichment from the report card line"
+        action: "create"
+        model: "school_enrichment"
+        save_as: "enr"
+        values:
+          report_card_line_id: "REC: line.id"
+          challenge: "Write a short research paper"
+          user_id: "REF: base.user_admin"
+
+      - step: "Confirm the enrichment"
+        action: "call"
+        target: "enr"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrichment, which opens it"
+        action: "call"
+        target: "enr"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Finishing without the result note is refused"
+        action: "call"
+        target: "enr"
+        method: "action_done"
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains: "result note is empty"
+
+      - step: "Fill the result note"
+        action: "write"
+        target: "enr"
+        values:
+          result_note: "The paper was submitted and presented"
+
+      - step: "Finish the enrichment"
+        action: "call"
+        target: "enr"
+        method: "action_done"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+  - name: "Enrichment - Record rules limit who sees the enrichment"
+    steps:
+      - step: "Create the enrichment from the report card line"
+        action: "create"
+        model: "school_enrichment"
+        save_as: "enr"
+        values:
+          report_card_line_id: "REC: line.id"
+          challenge: "Write a short research paper"
+          user_id: "REF: base.user_admin"
+
+      - step: "The subject teacher of the enrichment finds it"
+        action: "search"
+        model: "school_enrichment"
+        as_user: "subject_user"
+        domain:
+          - ["id", "=", "REC: enr.id"]
+        save_as: "found_subject_user"
+        expect_count: 1
+
+      - step: "The homeroom teacher of the student finds it"
+        action: "search"
+        model: "school_enrichment"
+        as_user: "homeroom_user"
+        domain:
+          - ["id", "=", "REC: enr.id"]
+        save_as: "found_homeroom_user"
+        expect_count: 1
+
+      - step: "The company user finds it"
+        action: "search"
+        model: "school_enrichment"
+        as_user: "company_user"
+        domain:
+          - ["id", "=", "REC: enr.id"]
+        save_as: "found_company_user"
+        expect_count: 1
+
+      - step: "Another subject teacher does not find it"
+        action: "search"
+        model: "school_enrichment"
+        as_user: "other_user"
+        domain:
+          - ["id", "=", "REC: enr.id"]
+        save_as: "found_other_user"
+        expect_count: 0
