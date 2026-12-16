@@ -21,6 +21,18 @@ changed by a remedial.
 The rule and the maximum number of attempts are set per company in the
 Settings screen, in the *Remedial & Enrichment* block of the School settings.
 
+Enrichment
+==========
+
+Manages the enrichment of the students whose score is far above the minimum
+score. The subject teacher makes an enrichment from one scored line of a
+report card, and records the challenge given to the student. Like a remedial,
+the enrichment is confirmed and must be approved by the curriculum validator
+before it runs. When it is finished, the teacher records the note of its
+result. An enrichment never changes any score: the initial score is copied
+once from the report card line, and the score of the report card is never
+written.
+
 Work Instruction
 ================
 
@@ -33,6 +45,14 @@ Work Instruction
 * `Finish a Remedial <docs/school_remedial/07-done.md>`_
 * `Cancel a Remedial <docs/school_remedial/08-cancel.md>`_
 * `Restart a Remedial <docs/school_remedial/09-restart.md>`_
+* `Create an Enrichment <docs/school_enrichment/01-create.md>`_
+* `Confirm an Enrichment <docs/school_enrichment/02-confirm.md>`_
+* `Approve an Enrichment <docs/school_enrichment/03-approve.md>`_
+* `Reject an Enrichment <docs/school_enrichment/04-reject.md>`_
+* `Restart the Approval of an Enrichment <docs/school_enrichment/05-restart-approval.md>`_
+* `Finish an Enrichment <docs/school_enrichment/06-done.md>`_
+* `Cancel an Enrichment <docs/school_enrichment/07-cancel.md>`_
+* `Restart an Enrichment <docs/school_enrichment/08-restart.md>`_
 
 
 Installation

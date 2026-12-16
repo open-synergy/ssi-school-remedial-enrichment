@@ -6,6 +6,7 @@ from . import (  # noqa: F401
     res_company,
     res_config_settings,
     school_report_card_line,
+    school_enrichment,
     school_remedial,
     school_remedial_attempt,
 )
