@@ -1064,3 +1064,441 @@ scenarios:
         values:
           remedial_final_score_rule: "cap_minimum"
           remedial_max_attempt: 3
+
+  - name: "Remedial - Done freezes the final score and the result"
+    steps:
+      - step: "Set the remedial settings of the company"
+        action: "write"
+        target: "company"
+        values:
+          remedial_final_score_rule: "cap_minimum"
+          remedial_max_attempt: 0
+
+      - step: "Create the remedial from the report card line"
+        action: "create"
+        model: "school_remedial"
+        save_as: "rem"
+        values:
+          report_card_line_id: "REC: line.id"
+          user_id: "REF: base.user_admin"
+
+      - step: "Confirm the remedial"
+        action: "call"
+        target: "rem"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the remedial, which opens it"
+        action: "call"
+        target: "rem"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Record the attempt of 95.0 on 2026-12-08"
+        action: "create"
+        model: "school_remedial_attempt"
+        values:
+          remedial_id: "REC: rem.id"
+          date: 2026-12-08
+          method: "retest"
+          score: 95.0
+
+      - step: "The final score is capped at the minimum score of 70"
+        action: "assert"
+        target: "rem"
+        asserts:
+          final_score:
+            type: "value"
+            expected: 70.0
+          result:
+            type: "value"
+            expected: "passed"
+
+      - step: "Fill the follow-up note"
+        action: "write"
+        target: "rem"
+        values:
+          follow_up_note: "Reviewed with the student"
+
+      - step: "Finish the remedial"
+        action: "call"
+        target: "rem"
+        method: "action_done"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "Set the final score rule of the company to highest"
+        action: "write"
+        target: "company"
+        values:
+          remedial_final_score_rule: "highest"
+
+      - step: "Done remedial keeps 70 under the highest rule"
+        action: "assert"
+        target: "rem"
+        asserts:
+          final_score:
+            type: "value"
+            expected: 70.0
+          result:
+            type: "value"
+            expected: "passed"
+
+      - step: "Set the final score rule of the company to last"
+        action: "write"
+        target: "company"
+        values:
+          remedial_final_score_rule: "last"
+
+      - step: "Done remedial keeps 70 under the last rule"
+        action: "assert"
+        target: "rem"
+        asserts:
+          final_score:
+            type: "value"
+            expected: 70.0
+          result:
+            type: "value"
+            expected: "passed"
+
+      - step: "Recording an attempt on the done remedial is refused"
+        action: "create"
+        model: "school_remedial_attempt"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Attempts can only be recorded"
+        values:
+          remedial_id: "REC: rem.id"
+          date: 2026-12-09
+          method: "retest"
+          score: 50.0
+
+      - step: "The final score is still 70"
+        action: "assert"
+        target: "rem"
+        asserts:
+          final_score:
+            type: "value"
+            expected: 70.0
+          result:
+            type: "value"
+            expected: "passed"
+
+      - step: "Restore the remedial settings of the company"
+        action: "write"
+        target: "company"
+        values:
+          remedial_final_score_rule: "cap_minimum"
+          remedial_max_attempt: 3
+
+  - name: "Remedial - Open remedial follows the new company rule"
+    steps:
+      - step: "Set the remedial settings of the company"
+        action: "write"
+        target: "company"
+        values:
+          remedial_final_score_rule: "cap_minimum"
+          remedial_max_attempt: 0
+
+      - step: "Create the remedial from the report card line"
+        action: "create"
+        model: "school_remedial"
+        save_as: "rem"
+        values:
+          report_card_line_id: "REC: line.id"
+          user_id: "REF: base.user_admin"
+
+      - step: "Confirm the remedial"
+        action: "call"
+        target: "rem"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the remedial, which opens it"
+        action: "call"
+        target: "rem"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Record the attempt of 95.0 on 2026-12-08"
+        action: "create"
+        model: "school_remedial_attempt"
+        values:
+          remedial_id: "REC: rem.id"
+          date: 2026-12-08
+          method: "retest"
+          score: 95.0
+
+      - step: "The final score is capped at 70"
+        action: "assert"
+        target: "rem"
+        asserts:
+          final_score:
+            type: "value"
+            expected: 70.0
+          result:
+            type: "value"
+            expected: "passed"
+
+      - step: "Set the final score rule of the company to highest"
+        action: "write"
+        target: "company"
+        values:
+          remedial_final_score_rule: "highest"
+
+      - step: "The open remedial takes the highest attempt of 95"
+        action: "assert"
+        target: "rem"
+        asserts:
+          final_score:
+            type: "value"
+            expected: 95.0
+          result:
+            type: "value"
+            expected: "passed"
+
+      - step: "Set the final score rule of the company to last"
+        action: "write"
+        target: "company"
+        values:
+          remedial_final_score_rule: "last"
+
+      - step: "The open remedial takes the last attempt of 95"
+        action: "assert"
+        target: "rem"
+        asserts:
+          final_score:
+            type: "value"
+            expected: 95.0
+          result:
+            type: "value"
+            expected: "passed"
+
+      - step: "Record the attempt of 50.0 on 2026-12-09"
+        action: "create"
+        model: "school_remedial_attempt"
+        values:
+          remedial_id: "REC: rem.id"
+          date: 2026-12-09
+          method: "retest"
+          score: 50.0
+
+      - step: "The last rule takes the last attempt of 50"
+        action: "assert"
+        target: "rem"
+        asserts:
+          final_score:
+            type: "value"
+            expected: 50.0
+          result:
+            type: "value"
+            expected: "not_passed"
+
+      - step: "Restore the remedial settings of the company"
+        action: "write"
+        target: "company"
+        values:
+          remedial_final_score_rule: "cap_minimum"
+          remedial_max_attempt: 3
+
+  - name: "Remedial - Done can be cancelled and restarted with a new rule"
+    steps:
+      - step: "Set the remedial settings of the company"
+        action: "write"
+        target: "company"
+        values:
+          remedial_final_score_rule: "cap_minimum"
+          remedial_max_attempt: 0
+
+      - step: "Create the remedial from the report card line"
+        action: "create"
+        model: "school_remedial"
+        save_as: "rem"
+        values:
+          report_card_line_id: "REC: line.id"
+          user_id: "REF: base.user_admin"
+
+      - step: "Confirm the remedial"
+        action: "call"
+        target: "rem"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the remedial, which opens it"
+        action: "call"
+        target: "rem"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Record the attempt of 95.0 on 2026-12-08"
+        action: "create"
+        model: "school_remedial_attempt"
+        values:
+          remedial_id: "REC: rem.id"
+          date: 2026-12-08
+          method: "retest"
+          score: 95.0
+
+      - step: "Record the attempt of 80.0 on 2026-12-09"
+        action: "create"
+        model: "school_remedial_attempt"
+        values:
+          remedial_id: "REC: rem.id"
+          date: 2026-12-09
+          method: "retest"
+          score: 80.0
+
+      - step: "The final score is capped at 70"
+        action: "assert"
+        target: "rem"
+        asserts:
+          final_score:
+            type: "value"
+            expected: 70.0
+          result:
+            type: "value"
+            expected: "passed"
+
+      - step: "Fill the follow-up note"
+        action: "write"
+        target: "rem"
+        values:
+          follow_up_note: "Reviewed with the student"
+
+      - step: "Finish the remedial"
+        action: "call"
+        target: "rem"
+        method: "action_done"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "Set the final score rule of the company to highest"
+        action: "write"
+        target: "company"
+        values:
+          remedial_final_score_rule: "highest"
+
+      - step: "The done remedial keeps 70 and cannot be restarted directly"
+        action: "assert"
+        target: "rem"
+        asserts:
+          final_score:
+            type: "value"
+            expected: 70.0
+          restart_ok:
+            type: "value"
+            expected: false
+
+      - step: "Cancel the done remedial via the wizard"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "rem"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: cancel_reason.id"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+
+      - step: "Leaving done recomputes by the highest rule"
+        action: "assert"
+        target: "rem"
+        asserts:
+          final_score:
+            type: "value"
+            expected: 95.0
+          result:
+            type: "value"
+            expected: "passed"
+
+      - step: "Set the final score rule of the company to last"
+        action: "write"
+        target: "company"
+        values:
+          remedial_final_score_rule: "last"
+
+      - step: "Restart the cancelled remedial"
+        action: "call"
+        target: "rem"
+        method: "action_restart"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "The restarted remedial follows the last rule"
+        action: "assert"
+        target: "rem"
+        asserts:
+          final_score:
+            type: "value"
+            expected: 80.0
+          result:
+            type: "value"
+            expected: "passed"
+
+      - step: "Set the final score rule of the company to cap_minimum"
+        action: "write"
+        target: "company"
+        values:
+          remedial_final_score_rule: "cap_minimum"
+
+      - step: "The restarted remedial follows cap_minimum again"
+        action: "assert"
+        target: "rem"
+        asserts:
+          final_score:
+            type: "value"
+            expected: 70.0
+          result:
+            type: "value"
+            expected: "passed"
+
+      - step: "Restore the remedial settings of the company"
+        action: "write"
+        target: "company"
+        values:
+          remedial_final_score_rule: "cap_minimum"
+          remedial_max_attempt: 3

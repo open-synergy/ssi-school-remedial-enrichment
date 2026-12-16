@@ -16,7 +16,8 @@ class ResConfigSettings(models.TransientModel):
         related="company_id.remedial_final_score_rule",
         readonly=False,
         help="Rule that decides the final score of a remedial of the "
-        "selected company.",
+        "selected company. A change only applies to remedials that "
+        "are not Done yet.",
     )
     remedial_max_attempt = fields.Integer(
         string="Remedial Maximum Attempts",

@@ -24,7 +24,8 @@ class ResCompany(models.Model):
         required=True,
         help="Rule that decides the final score of a remedial from its "
         "attempts. The initial score of the remedial is never "
-        "overwritten, whatever the rule.",
+        "overwritten, whatever the rule. A change only applies to "
+        "remedials that are not Done yet.",
     )
     remedial_max_attempt = fields.Integer(
         string="Remedial Maximum Attempts",

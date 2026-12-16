@@ -28,5 +28,7 @@
 
 - Status changes to **Done**, shown on the statusbar.
 - The score of the report card line is not changed.
+- The **Final Score** and the **Result** do not change any more, even when the final
+  score rule of the company is changed later.
 - Finishing is rejected with an error when the result is **Not Passed** and the
   follow-up note is empty.

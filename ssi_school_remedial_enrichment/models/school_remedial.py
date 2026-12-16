@@ -266,8 +266,10 @@ class SchoolRemedial(models.Model):
         compute_sudo=True,
         group_operator="avg",
         help="Final score decided by the final score rule of the "
-        "company from the initial score and the attempts. It is only "
-        "shown here; the score of the report card is not changed.",
+        "company from the initial score and the attempts. It does not "
+        "change any more once the remedial is Done, even if the rule of "
+        "the company changes later. It is only shown here; the score of "
+        "the report card is not changed.",
     )
     result = fields.Selection(
         string="Result",
@@ -442,6 +444,7 @@ Solution: Fill the follow-up note, then finish the remedial again
             self.teacher_id = self._get_main_teacher(line)
 
     @api.depends(
+        "state",
         "initial_score",
         "minimum_score",
         "company_id.remedial_final_score_rule",
@@ -457,22 +460,31 @@ Solution: Fill the follow-up note, then finish the remedial again
         below the initial score, ``highest`` takes the highest attempt
         but never below the initial score, and ``last`` takes the score
         of the last attempt.
+
+        The final score is frozen once the remedial is ``done``: the
+        stored value is kept, so a later change of the company rule or
+        of the attempts does not alter it. Leaving ``done`` (cancel and
+        restart) computes it again by the rule of that time. The
+        ``pre_done_check`` hook reads ``result`` before the state is
+        written, so a pending recompute finishes before the freeze.
         """
         for record in self:
-            result = record.initial_score
-            scores = record.attempt_ids.mapped("score")
-            if scores:
-                rule = record.company_id.remedial_final_score_rule
-                highest = max(scores)
-                if rule == "highest":
-                    result = max(record.initial_score, highest)
-                elif rule == "last":
-                    result = record.attempt_ids[-1].score
-                else:
-                    result = max(
-                        record.initial_score,
-                        min(highest, record.minimum_score),
-                    )
+            result = record.final_score
+            if record.state != "done":
+                result = record.initial_score
+                scores = record.attempt_ids.mapped("score")
+                if scores:
+                    rule = record.company_id.remedial_final_score_rule
+                    highest = max(scores)
+                    if rule == "highest":
+                        result = max(record.initial_score, highest)
+                    elif rule == "last":
+                        result = record.attempt_ids[-1].score
+                    else:
+                        result = max(
+                            record.initial_score,
+                            min(highest, record.minimum_score),
+                        )
             record.final_score = result
 
     @api.depends("final_score", "minimum_score")
