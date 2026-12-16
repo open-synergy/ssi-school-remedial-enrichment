@@ -1016,6 +1016,50 @@ scenarios:
           state:
             type: "value"
             expected: "confirm"
+      - step: "Cancel the confirmed remedial through the reason wizard"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "rem"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: cancel_reason.id"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "The line no longer shows a remedial"
+        action: "assert"
+        target: "line_low"
+        asserts:
+          remedial_state:
+            type: "value"
+            operator: "is_falsy"
+          remedial_final_score:
+            type: "value"
+            expected: 0.0
+          final_score:
+            type: "value"
+            expected: 60.0
+      - step: "Restart the cancelled remedial"
+        action: "call"
+        target: "rem"
+        method: "action_restart"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Confirm the restarted remedial"
+        action: "call"
+        target: "rem"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
       - step: "Approve the remedial, which opens it"
         action: "call"
         target: "rem"
@@ -1043,31 +1087,6 @@ scenarios:
           remedial_final_score:
             type: "value"
             expected: 70.0
-          final_score:
-            type: "value"
-            expected: 60.0
-      - step: "Cancel the remedial through the reason wizard"
-        action: "wizard"
-        model: "base.select_cancel_reason"
-        target: "rem"
-        as_user: "base.user_admin"
-        values:
-          cancel_reason_id: "REC: cancel_reason.id"
-        method: "action_confirm"
-        asserts:
-          state:
-            type: "value"
-            expected: "cancel"
-      - step: "The line no longer shows a remedial"
-        action: "assert"
-        target: "line_low"
-        asserts:
-          remedial_state:
-            type: "value"
-            operator: "is_falsy"
-          remedial_final_score:
-            type: "value"
-            expected: 0.0
           final_score:
             type: "value"
             expected: 60.0
