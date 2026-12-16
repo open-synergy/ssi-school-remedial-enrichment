@@ -25,6 +25,17 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: code:addons/ssi_school_remedial_enrichment/models/school_enrichment.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Finish enrichment\n"
+"Database ID: %s\n"
+"Problem: The result note is empty\n"
+"Solution: Fill the result note, then finish the enrichment again\n"
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
 #: code:addons/ssi_school_remedial_enrichment/models/school_remedial.py:0
 #, python-format
 msgid ""
@@ -33,6 +44,17 @@ msgid ""
 "Database ID: %s\n"
 "Problem: The result is not passed and the follow-up note is empty\n"
 "Solution: Fill the follow-up note, then finish the remedial again\n"
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
+#: code:addons/ssi_school_remedial_enrichment/models/school_enrichment.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save enrichment\n"
+"Database ID: %s\n"
+"Problem: This student already has an active enrichment for this subject in this term\n"
+"Solution: Open the existing enrichment or cancel it before making a new one\n"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
@@ -69,6 +91,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__name
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__name
 msgid "# Document"
 msgstr ""
@@ -79,92 +102,116 @@ msgid "# Remedial"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__academic_term_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__academic_term_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_enrichment_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_remedial_view_search
 msgid "Academic Term"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__academic_year_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__academic_year_id
 msgid "Academic Year"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__academic_term_id
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__academic_term_id
 msgid "Academic term of the selected report card line."
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__academic_year_id
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__academic_year_id
 msgid "Academic year of the selected report card line."
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_needaction
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_needaction
 msgid "Action Needed"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__active_approval_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__active_approval_ids
 msgid "Active Approvals"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__active_approver_partner_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__active_approver_partner_ids
 msgid "Active Partners"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__active_approver_user_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__active_approver_user_ids
 msgid "Active Users"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__activity_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__activity_ids
 msgid "Activities"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__activity_state
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__activity_state
 msgid "Activity State"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__activity_type_icon
 msgid "Activity Type Icon"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__challenge
+msgid "Additional challenge given to the student."
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
+#: model:res.groups,name:ssi_school_remedial_enrichment.school_enrichment_all_group
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_all_group
 msgid "All"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__allowed_policy_template_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__allowed_policy_template_ids
 msgid "Allowed Policy Templates"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__approval_template_id
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__approval_template_id
 msgid "Approval Configuration"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__approval_template_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__approval_template_id
 msgid "Approval Template"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__approval_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__approval_ids
 msgid "Approvals"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__approve_ok
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__approve_ok
 msgid ""
 "Approve policy\n"
@@ -173,6 +220,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__approved
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__approved
 msgid "Approved"
 msgstr ""
@@ -184,6 +232,7 @@ msgid "Assignment"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_attachment_count
 msgid "Attachment Count"
 msgstr ""
@@ -202,56 +251,67 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__approve_ok
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__approve_ok
 msgid "Can Approve"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__cancel_ok
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__cancel_ok
 msgid "Can Cancel"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__confirm_ok
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__confirm_ok
 msgid "Can Confirm"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__done_ok
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__done_ok
 msgid "Can Finished"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__manual_number_ok
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__manual_number_ok
 msgid "Can Input Manual Document Number"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__reject_ok
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__reject_ok
 msgid "Can Reject"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__restart_ok
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__restart_ok
 msgid "Can Restart"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__restart_approval_ok
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__restart_approval_ok
 msgid "Can Restart Approval"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__open_ok
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__open_ok
 msgid "Can Start"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__cancel_reason_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__cancel_reason_id
 msgid "Cancel Reason"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__cancel_ok
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__cancel_ok
 msgid ""
 "Cancel policy\n"
@@ -260,6 +320,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_enrichment__state__cancel
 #: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial__state__cancel
 msgid "Cancelled"
 msgstr ""
@@ -270,24 +331,38 @@ msgid "Capped at Minimum Score"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__challenge
+msgid "Challenge"
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
 #: model:ir.model,name:ssi_school_remedial_enrichment.model_res_company
 msgid "Companies"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__company_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__company_id
+#: model:res.groups,name:ssi_school_remedial_enrichment.school_enrichment_company_group
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_company_group
 msgid "Company"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__company_partner_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__company_partner_id
 msgid "Company Partner"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:res.groups,name:ssi_school_remedial_enrichment.school_enrichment_company_child_group
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_company_child_group
 msgid "Company and All Child Companies"
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__company_id
+msgid "Company the enrichment belongs to."
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
@@ -303,6 +378,7 @@ msgid "Config Settings"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__confirm_ok
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__confirm_ok
 msgid ""
 "Confirm policy\n"
@@ -311,18 +387,21 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__create_uid
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__create_uid
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_attempt__create_uid
 msgid "Created by"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__create_date
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__create_date
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_attempt__create_date
 msgid "Created on"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__date
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__date
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_attempt__date
 msgid "Date"
@@ -331,6 +410,16 @@ msgstr ""
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_attempt__date
 msgid "Date of the attempt."
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__date
+msgid "Date the enrichment is made."
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__date_deadline
+msgid "Date the enrichment should be finished."
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
@@ -344,6 +433,7 @@ msgid "Date the remedial should be finished."
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__date_deadline
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__date_deadline
 msgid "Deadline"
 msgstr ""
@@ -351,6 +441,7 @@ msgstr ""
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_res_company__display_name
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__display_name
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__display_name
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_attempt__display_name
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_report_card_line__display_name
@@ -358,11 +449,13 @@ msgid "Display Name"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_enrichment__state__done
 #: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial__state__done
 msgid "Done"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__done_ok
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__done_ok
 msgid ""
 "Done policy\n"
@@ -371,8 +464,20 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_enrichment__state__draft
 #: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial__state__draft
 msgid "Draft"
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.ui.menu,name:ssi_school_remedial_enrichment.school_enrichment_menu
+#: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_enrichment_view_form
+msgid "Enrichment"
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.actions.act_window,name:ssi_school_remedial_enrichment.school_enrichment_action
+msgid "Enrichments"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
@@ -386,6 +491,13 @@ msgid ""
 "Final score decided by the final score rule of the company from the initial "
 "score and the attempts. It is only shown here; the score of the report card "
 "is not changed."
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__initial_score
+msgid ""
+"Final score of the report card line when the enrichment was made. It is "
+"copied once and never rewritten."
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
@@ -413,26 +525,31 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_follower_ids
 msgid "Followers"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_channel_ids
 msgid "Followers (Channels)"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_partner_ids
 msgid "Followers (Partners)"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__activity_type_icon
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__note
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__note
 msgid ""
 "Free-form note attached to the document, used for any additional remarks or "
@@ -451,22 +568,27 @@ msgid "Highest Attempt"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__homeroom_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__homeroom_id
 msgid "Homeroom"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__homeroom_teacher_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__homeroom_teacher_id
+#: model:res.groups,name:ssi_school_remedial_enrichment.school_enrichment_homeroom_teacher_group
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_homeroom_teacher_group
 msgid "Homeroom Teacher"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__homeroom_id
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__homeroom_id
 msgid "Homeroom of the selected report card line."
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__homeroom_teacher_id
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__homeroom_teacher_id
 msgid "Homeroom teacher of the homeroom of the student."
 msgstr ""
@@ -474,6 +596,7 @@ msgstr ""
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_res_company__id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_res_config_settings__id
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_attempt__id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_report_card_line__id
@@ -481,22 +604,27 @@ msgid "ID"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__activity_exception_icon
 msgid "Icon"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__activity_exception_icon
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__message_needaction
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__message_unread
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__message_needaction
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__message_unread
 msgid "If checked, new messages require your attention."
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__message_has_error
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__message_has_error
 msgid "If checked, some messages have a delivery error."
 msgstr ""
@@ -508,11 +636,13 @@ msgid "Individual Guidance"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__initial_score
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__initial_score
 msgid "Initial Score"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_is_follower
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_is_follower
 msgid "Is Follower"
 msgstr ""
@@ -525,6 +655,7 @@ msgstr ""
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_res_company____last_update
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_res_config_settings____last_update
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment____last_update
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial____last_update
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_attempt____last_update
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_report_card_line____last_update
@@ -532,12 +663,14 @@ msgid "Last Modified on"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__write_uid
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__write_uid
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_attempt__write_uid
 msgid "Last Updated by"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__write_date
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__write_date
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_attempt__write_date
 msgid "Last Updated on"
@@ -554,11 +687,13 @@ msgid "Learning objectives of the subject the remedial works on."
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_main_attachment_id
 msgid "Main Attachment"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__manual_number_ok
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__manual_number_ok
 msgid ""
 "Manual number assignment policy\n"
@@ -581,11 +716,13 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_has_error
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_has_error
 msgid "Message Delivery error"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_ids
 msgid "Messages"
 msgstr ""
@@ -608,31 +745,37 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__need_validation
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__need_validation
 msgid "Need Validation"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__activity_summary
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__activity_summary
 msgid "Next Activity Summary"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__activity_type_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__activity_type_id
 msgid "Next Activity Type"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__next_approval_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__next_approval_ids
 msgid "Next Approvals"
 msgstr ""
@@ -643,42 +786,58 @@ msgid "Not Passed"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__note
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__note
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_attempt__note
 msgid "Note"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__result_note
+msgid ""
+"Note of what the student achieved in the challenge. It is filled while the "
+"enrichment is on progress and is required to finish it. It does not change "
+"any score."
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_needaction_counter
 msgid "Number of Actions"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_has_error_counter
 msgid "Number of errors"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__message_needaction_counter
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__message_needaction_counter
 msgid "Number of messages which requires an action"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__message_has_error_counter
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__message_unread_counter
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__message_unread_counter
 msgid "Number of unread messages"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_enrichment__state__open
 #: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial__state__open
 msgid "On Progress"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__company_partner_id
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__company_partner_id
 msgid ""
 "Partner (res.partner) linked to the document's company\n"
@@ -710,11 +869,13 @@ msgid "Planned way of giving the remedial."
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__policy_template_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__policy_template_id
 msgid "Policy Template"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__reject_ok
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__reject_ok
 msgid ""
 "Reject policy\n"
@@ -723,7 +884,9 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__rejected
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__rejected
+#: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_enrichment__state__reject
 #: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial__state__reject
 msgid "Rejected"
 msgstr ""
@@ -778,21 +941,25 @@ msgid "Remedials"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__report_card_line_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__report_card_line_id
 msgid "Report Card Line"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__user_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__user_id
 msgid "Responsible"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__activity_user_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__activity_user_id
 msgid "Responsible User"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__restart_approval_ok
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__restart_approval_ok
 msgid ""
 "Restart approval policy\n"
@@ -801,6 +968,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__restart_ok
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__restart_ok
 msgid ""
 "Restart policy\n"
@@ -815,12 +983,18 @@ msgid "Result"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__result_note
+msgid "Result Note"
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial__remedial_method__retest
 #: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial_attempt__method__retest
 msgid "Retest"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__reviewer_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__reviewer_id
 msgid "Reviewer"
 msgstr ""
@@ -836,6 +1010,13 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_res_config_settings__remedial_final_score_rule
 msgid ""
 "Rule that decides the final score of a remedial of the selected company."
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model,name:ssi_school_remedial_enrichment.model_school_enrichment
+#: model:ir.module.category,name:ssi_school_remedial_enrichment.school_enrichment_data_ownership_module_category
+#: model:ir.module.category,name:ssi_school_remedial_enrichment.school_enrichment_workflow_module_category
+msgid "School Enrichment"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
@@ -866,6 +1047,13 @@ msgid "Score the student earned in the attempt."
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__report_card_line_id
+msgid ""
+"Scored line of the report card the enrichment is made for. The student, "
+"homeroom, academic term, subject and initial score are taken from it."
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__report_card_line_id
 msgid ""
 "Scored line of the report card the remedial is made for. The student, "
@@ -879,6 +1067,7 @@ msgid "Short note about the attempt."
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__open_ok
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__open_ok
 msgid ""
 "Start policy\n"
@@ -887,11 +1076,13 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__state
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__state
 msgid "State"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__activity_state
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__activity_state
 msgid ""
 "Status based on activities\n"
@@ -901,31 +1092,47 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__student_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__student_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_enrichment_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_remedial_view_search
 msgid "Student"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__student_id
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__student_id
 msgid "Student of the selected report card line."
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__subject_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__subject_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_enrichment_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_remedial_view_search
 msgid "Subject"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__teacher_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__teacher_id
+#: model:res.groups,name:ssi_school_remedial_enrichment.school_enrichment_subject_teacher_group
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_subject_teacher_group
 msgid "Subject Teacher"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__subject_id
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__subject_id
 msgid "Subject of the selected report card line."
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__teacher_id
+msgid ""
+"Teacher who gives the enrichment. It is filled with the main teacher of the "
+"subject in the homeroom, taken from the teaching assignment of the term, and"
+" can be changed in draft."
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
@@ -937,6 +1144,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__name
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__name
 msgid ""
 "Transaction/document number\n"
@@ -950,26 +1158,31 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_unread
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_unread
 msgid "Unread Messages"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_unread_counter
 msgid "Unread Messages Counter"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:res.groups,name:ssi_school_remedial_enrichment.school_enrichment_user_group
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_user_group
 msgid "User"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__user_id
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__user_id
 msgid ""
 "User that responsible for document\n"
@@ -980,6 +1193,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__reviewer_id
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__reviewer_id
 msgid ""
 "User that responsible to review document\n"
@@ -988,21 +1202,25 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__active_approver_user_ids
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__active_approver_user_ids
 msgid "Users that can approve/reject document"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:res.groups,name:ssi_school_remedial_enrichment.school_enrichment_validator_group
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_validator_group
 msgid "Validator"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:res.groups,name:ssi_school_remedial_enrichment.school_enrichment_viewer_group
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_viewer_group
 msgid "Viewer"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_enrichment__state__confirm
 #: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial__state__confirm
 msgid "Waiting for Approval"
 msgstr ""
@@ -1013,16 +1231,19 @@ msgid "Way the attempt was done."
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__website_message_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__website_message_ids
 msgid "Website Messages"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__website_message_ids
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__website_message_ids
 msgid "Website communication history"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__state
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__state
 msgid ""
 "Workflow status of the document\n"
