@@ -9,7 +9,8 @@
 
 ## Pre-Condition
 
-- **Record:** Status is **Draft**.
+- **Record:** Status is **Draft**, and the **Challenge** in the **Enrichment** tab is
+  filled in. Confirming an enrichment without a challenge is refused.
 - **Config:** An active `policy.template` for this model grants `confirm_ok` for state
   `draft` to the actor's group.
 - **Config:** An active `approval.template` for this model matches this record and has

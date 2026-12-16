@@ -168,7 +168,7 @@ odoo.define("ssi_school_remedial_enrichment.school_enrichment_tour", function (
                         ".ui-autocomplete .ui-menu-item a:contains(TOUR Create Subject)",
                     in_modal: false,
                 },
-                // Flow 3 -- Fill in the challenge. The root of a text
+                // Flow 4 -- Fill in the optional challenge. The root of a text
                 // widget is the <textarea> itself.
                 {
                     content: "Fill in the challenge",

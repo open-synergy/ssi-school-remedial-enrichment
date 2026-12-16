@@ -203,10 +203,11 @@ class SchoolEnrichment(models.Model):
     )
     challenge = fields.Text(
         string="Challenge",
-        required=True,
         readonly=True,
         states={"draft": [("readonly", False)]},
-        help="Additional challenge given to the student.",
+        help="Additional challenge given to the student. It can be empty "
+        "while the enrichment is a draft, and must be filled before the "
+        "enrichment is confirmed.",
     )
     date_deadline = fields.Date(
         string="Deadline",
@@ -245,6 +246,31 @@ class SchoolEnrichment(models.Model):
         ]
         res += policy_field
         return res
+
+    @ssi_decorator.pre_confirm_check()
+    def _10_check_challenge(self):
+        """Require the challenge before the enrichment is confirmed.
+
+        Pre-confirm check: a draft made without a challenge, such as one
+        made from the report cards, cannot be confirmed until the
+        challenge is filled.
+
+        :raises UserError: when the challenge is empty.
+        """
+        self.ensure_one()
+        if not self.challenge:
+            error_message = (
+                _(
+                    """
+Context: Confirm enrichment
+Database ID: %s
+Problem: The challenge is empty
+Solution: Fill the challenge in the Enrichment tab, then confirm the enrichment again
+"""
+                )
+                % (self.id,)
+            )
+            raise UserError(error_message)
 
     @ssi_decorator.pre_done_check()
     def _10_check_result_note(self):

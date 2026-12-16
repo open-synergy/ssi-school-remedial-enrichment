@@ -42,6 +42,7 @@
 - The proposal holds a remedial for every scored line under its **Minimum Score**, and
   an enrichment for every line that reaches the enrichment threshold. Lines without a
   **Minimum Score**, not scored, or of a cancelled report card are not proposed.
+- The enrichments are made without a **Challenge**; fill it in before confirming them.
 - A student that already has an active remedial or enrichment of the same type for the
   subject and the term is not proposed again, and clicking **Create Documents** again
   does not make a duplicate.
