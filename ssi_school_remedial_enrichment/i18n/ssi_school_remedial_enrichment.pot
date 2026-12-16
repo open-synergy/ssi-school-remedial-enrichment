@@ -828,8 +828,9 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__final_score
 msgid ""
 "Final score decided by the final score rule of the company from the initial "
-"score and the attempts. It is only shown here; the score of the report card "
-"is not changed."
+"score and the attempts. It does not change any more once the remedial is "
+"Done, even if the rule of the company changes later. It is only shown here; "
+"the score of the report card is not changed."
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
@@ -1571,13 +1572,15 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_res_company__remedial_final_score_rule
 msgid ""
 "Rule that decides the final score of a remedial from its attempts. The "
-"initial score of the remedial is never overwritten, whatever the rule."
+"initial score of the remedial is never overwritten, whatever the rule. A "
+"change only applies to remedials that are not Done yet."
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_res_config_settings__remedial_final_score_rule
 msgid ""
-"Rule that decides the final score of a remedial of the selected company."
+"Rule that decides the final score of a remedial of the selected company. A "
+"change only applies to remedials that are not Done yet."
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
