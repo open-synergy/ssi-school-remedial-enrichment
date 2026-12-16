@@ -15,8 +15,12 @@ the maximum number of attempts set on the company. The final score of the
 remedial is computed from the attempts by the rule set on the company: capped
 at the minimum score (default), the highest attempt, or the last attempt. The
 initial score is kept and never rewritten, and the result is passed when the
-final score reaches the minimum score. The score of the report card is never
-changed by a remedial.
+final score reaches the minimum score. The final score and the result are
+frozen once the remedial is Done: a later change of the rule on the company
+only applies to remedials that are not Done yet. A Done remedial can be
+cancelled by the validator; it is restarted from Cancelled, and its final
+score is then computed again by the rule that applies at that time. The score
+of the report card is never changed by a remedial.
 
 The rule, the maximum number of attempts and the enrichment threshold are set
 per company in the Settings screen, in the *Remedial & Enrichment* block of the

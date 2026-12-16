@@ -4,12 +4,12 @@
 > **Model:** `school_remedial`\
 > **Menu:** School > Classroom > Remedial & Enrichment > Remedial\
 > **Actor:** user in group `Validator` (School Remedial)\
-> **State:** `draft` | `confirm` | `reject` → `cancel`\
+> **State:** `draft` | `confirm` | `reject` | `done` → `cancel`\
 > **Requires:** `01-create`
 
 ## Pre-Condition
 
-- **Record:** Status is **Draft**, **Waiting for Approval** or **Rejected**.
+- **Record:** Status is **Draft**, **Waiting for Approval**, **Rejected** or **Done**.
 - **Config:** An active `policy.template` for this model grants `cancel_ok` for that
   state` to the actor's group.
 - **Data:** A **Cancellation Reason** that can be used for this model exists.
@@ -28,3 +28,6 @@
 
 - Status changes to **Cancelled**, shown on the statusbar.
 - A new remedial for the same student, subject and term can be made.
+- When the remedial was **Done**, its **Final Score** and **Result** are computed again
+  by the final score rule of the company at that time; restarting the cancelled remedial
+  computes them again by the rule that applies then.
