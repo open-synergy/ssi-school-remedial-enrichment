@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_remedial_internal_user_rule" model="ir.rule">
+    <field name="name">School Remedial - Internal Users</field>
+    <field name="model_id" ref="model_school_remedial" />
+    <field name="groups" eval="[(4, ref('base.group_user'))]" />
+    <field name="domain_force">[('user_id','=',user.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_remedial_subject_teacher_rule" model="ir.rule">
+    <field name="name">School Remedial - Subject Teacher</field>
+    <field name="model_id" ref="model_school_remedial" />
+    <field name="groups" eval="[(4, ref('school_remedial_subject_teacher_group'))]" />
+    <field name="domain_force">[('teacher_id.employee_id.user_id','=',user.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_remedial_homeroom_teacher_rule" model="ir.rule">
+    <field name="name">School Remedial - Homeroom Teacher</field>
+    <field name="model_id" ref="model_school_remedial" />
+    <field name="groups" eval="[(4, ref('school_remedial_homeroom_teacher_group'))]" />
+    <field
+            name="domain_force"
+        >[('homeroom_id.teacher_id.employee_id.user_id','=',user.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_remedial_company_rule" model="ir.rule">
+    <field name="name">School Remedial - Responsible to company data</field>
+    <field name="model_id" ref="model_school_remedial" />
+    <field name="groups" eval="[(4, ref('school_remedial_company_group'))]" />
+    <field name="domain_force">[('company_id','=',user.company_id.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_remedial_companies_rule" model="ir.rule">
+    <field
+            name="name"
+        >School Remedial - Responsible to company and all child companies data</field>
+    <field name="model_id" ref="model_school_remedial" />
+    <field name="groups" eval="[(4, ref('school_remedial_company_child_group'))]" />
+    <field name="domain_force">[('company_id','in',user.company_ids.ids)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_remedial_all_rule" model="ir.rule">
+    <field name="name">School Remedial - All</field>
+    <field name="model_id" ref="model_school_remedial" />
+    <field name="groups" eval="[(4, ref('school_remedial_all_group'))]" />
+    <field name="domain_force">[(1,'=',1)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_remedial_attempt_internal_user_rule" model="ir.rule">
+    <field name="name">School Remedial Attempt - Internal Users</field>
+    <field name="model_id" ref="model_school_remedial_attempt" />
+    <field name="groups" eval="[(4, ref('base.group_user'))]" />
+    <field name="domain_force">[('remedial_id.user_id','=',user.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_remedial_attempt_subject_teacher_rule" model="ir.rule">
+    <field name="name">School Remedial Attempt - Subject Teacher</field>
+    <field name="model_id" ref="model_school_remedial_attempt" />
+    <field name="groups" eval="[(4, ref('school_remedial_subject_teacher_group'))]" />
+    <field
+            name="domain_force"
+        >[('remedial_id.teacher_id.employee_id.user_id','=',user.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_remedial_attempt_homeroom_teacher_rule" model="ir.rule">
+    <field name="name">School Remedial Attempt - Homeroom Teacher</field>
+    <field name="model_id" ref="model_school_remedial_attempt" />
+    <field name="groups" eval="[(4, ref('school_remedial_homeroom_teacher_group'))]" />
+    <field
+            name="domain_force"
+        >[('remedial_id.homeroom_id.teacher_id.employee_id.user_id','=',user.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_remedial_attempt_company_rule" model="ir.rule">
+    <field name="name">School Remedial Attempt - Responsible to company data</field>
+    <field name="model_id" ref="model_school_remedial_attempt" />
+    <field name="groups" eval="[(4, ref('school_remedial_company_group'))]" />
+    <field
+            name="domain_force"
+        >[('remedial_id.company_id','=',user.company_id.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_remedial_attempt_companies_rule" model="ir.rule">
+    <field
+            name="name"
+        >School Remedial Attempt - Responsible to company and all child companies data</field>
+    <field name="model_id" ref="model_school_remedial_attempt" />
+    <field name="groups" eval="[(4, ref('school_remedial_company_child_group'))]" />
+    <field
+            name="domain_force"
+        >[('remedial_id.company_id','in',user.company_ids.ids)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_remedial_attempt_all_rule" model="ir.rule">
+    <field name="name">School Remedial Attempt - All</field>
+    <field name="model_id" ref="model_school_remedial_attempt" />
+    <field name="groups" eval="[(4, ref('school_remedial_all_group'))]" />
+    <field name="domain_force">[(1,'=',1)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+</odoo>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_remedial_all_access" model="ir.model.access">
+    <field name="name">school_remedial - all</field>
+    <field name="model_id" ref="model_school_remedial" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="0" />
+    <field name="perm_write" eval="0" />
+    <field name="perm_unlink" eval="0" />
+</record>
+<record id="school_remedial_user_access" model="ir.model.access">
+    <field name="name">school_remedial - user</field>
+    <field name="model_id" ref="model_school_remedial" />
+    <field name="group_id" ref="school_remedial_user_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_unlink" eval="1" />
+</record>
+<record id="school_remedial_attempt_all_access" model="ir.model.access">
+    <field name="name">school_remedial_attempt - all</field>
+    <field name="model_id" ref="model_school_remedial_attempt" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="0" />
+    <field name="perm_write" eval="0" />
+    <field name="perm_unlink" eval="0" />
+</record>
+<record id="school_remedial_attempt_user_access" model="ir.model.access">
+    <field name="name">school_remedial_attempt - user</field>
+    <field name="model_id" ref="model_school_remedial_attempt" />
+    <field name="group_id" ref="school_remedial_user_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_unlink" eval="1" />
+</record>
+</odoo>
