@@ -29,9 +29,9 @@
      cancelled are offered.
    - **Teacher** _(required)_: Check the subject teacher that is filled in from the
      teaching assignment, or select another one.
-   - **Challenge** _(required)_: In the **Enrichment** tab, describe the additional
-     challenge given to the student.
-4. Optionally fill in **Date** and **Deadline**.
+4. Optionally fill in **Date** and **Deadline**, and in the **Enrichment** tab describe
+   the additional challenge given to the student. The **Challenge** can stay empty in
+   Draft, but it must be filled before the enrichment is confirmed.
 5. Click **Save**.
 
 ## Post-Condition

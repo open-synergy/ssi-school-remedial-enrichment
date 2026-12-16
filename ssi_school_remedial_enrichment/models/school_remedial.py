@@ -264,6 +264,7 @@ class SchoolRemedial(models.Model):
         compute="_compute_final_score",
         store=True,
         compute_sudo=True,
+        group_operator="avg",
         help="Final score decided by the final score rule of the "
         "company from the initial score and the attempts. It is only "
         "shown here; the score of the report card is not changed.",

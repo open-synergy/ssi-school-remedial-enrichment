@@ -18,8 +18,9 @@ initial score is kept and never rewritten, and the result is passed when the
 final score reaches the minimum score. The score of the report card is never
 changed by a remedial.
 
-The rule and the maximum number of attempts are set per company in the
-Settings screen, in the *Remedial & Enrichment* block of the School settings.
+The rule, the maximum number of attempts and the enrichment threshold are set
+per company in the Settings screen, in the *Remedial & Enrichment* block of the
+School settings.
 
 Enrichment
 ==========
@@ -46,9 +47,29 @@ sick, excused or absent. The session needs at least one attendance line and is
 finished when the curriculum validator approves it. A session never changes a
 remedial, an enrichment or any score.
 
+Create from the Report Card
+===========================
+
+A wizard makes the remedials and the enrichments of a whole academic term from
+the report cards. The user chooses the academic term and, if wanted, a homeroom,
+a subject and the type of document. The wizard proposes a remedial for every
+scored line whose final score is under the minimum score, and an enrichment for
+every line whose final score reaches the enrichment threshold. The threshold is
+set on the company either as a fixed score or as a margin above the minimum
+score of the line. Lines without a minimum score, not yet scored or of a
+cancelled report card are not proposed, and neither are lines whose student
+already has an active document of the same type for the subject and the term.
+The user ticks the proposals and the wizard makes the documents in draft, so
+running it again never makes a duplicate. The lines of a report card show the
+status and the final score of their remedial for information only; the score of
+the report card is never written. The Reporting menu holds the pivot and graph
+recap of the remedials and the enrichments by homeroom and subject, and the
+list of the remedials not completed yet.
+
 Work Instruction
 ================
 
+* `Create the Remedials and Enrichments from the Report Card <docs/create_remedial_enrichment/01-create-documents.md>`_
 * `Create a Remedial <docs/school_remedial/01-create.md>`_
 * `Confirm a Remedial <docs/school_remedial/02-confirm.md>`_
 * `Approve a Remedial <docs/school_remedial/03-approve.md>`_

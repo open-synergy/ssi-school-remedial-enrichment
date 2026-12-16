@@ -21,6 +21,10 @@
                 type="text/javascript"
                 src="/ssi_school_remedial_enrichment/static/tests/tours/school_remedial_enrichment_session_tour.js"
             />
+        <script
+                type="text/javascript"
+                src="/ssi_school_remedial_enrichment/static/tests/tours/create_remedial_enrichment_tour.js"
+            />
     </xpath>
 </template>
 </odoo>

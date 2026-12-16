@@ -25,3 +25,16 @@ class ResConfigSettings(models.TransientModel):
         help="Maximum number of attempts one remedial of the selected "
         "company may record. Zero means there is no limit.",
     )
+    enrichment_threshold_method = fields.Selection(
+        string="Enrichment Threshold Method",
+        related="company_id.enrichment_threshold_method",
+        readonly=False,
+        help="How the score that earns an enrichment proposal is "
+        "decided for the selected company.",
+    )
+    enrichment_threshold_value = fields.Float(
+        string="Enrichment Threshold Value",
+        related="company_id.enrichment_threshold_value",
+        readonly=False,
+        help="Score or margin used by the threshold method of the " "selected company.",
+    )

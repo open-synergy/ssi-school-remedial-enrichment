@@ -382,6 +382,41 @@ scenarios:
             type: "value"
             expected: 95.0
 
+  - name: "Enrichment - Confirm needs the challenge"
+    steps:
+      - step: "Create the enrichment without a challenge"
+        action: "create"
+        model: "school_enrichment"
+        save_as: "enr"
+        values:
+          report_card_line_id: "REC: line.id"
+          user_id: "REF: base.user_admin"
+
+      - step: "Confirm without the challenge is refused"
+        action: "call"
+        target: "enr"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains: "The challenge is empty"
+
+      - step: "Fill the challenge"
+        action: "write"
+        target: "enr"
+        values:
+          challenge: "Write a short research paper"
+
+      - step: "Confirm the enrichment"
+        action: "call"
+        target: "enr"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
   - name: "Enrichment - Confirm, approve and finish without changing the score"
     steps:
       - step: "Create the enrichment from the report card line"

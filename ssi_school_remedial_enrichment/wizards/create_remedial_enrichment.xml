@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="create_remedial_enrichment_view_form" model="ir.ui.view">
+    <field name="name">create_remedial_enrichment - form</field>
+    <field name="model">create_remedial_enrichment</field>
+    <field name="arch" type="xml">
+        <form>
+            <group name="group_1" colspan="4" col="2">
+                <field name="academic_term_id" options="{'no_create': True}" />
+                <field name="homeroom_id" options="{'no_create': True}" />
+                <field name="subject_id" options="{'no_create': True}" />
+                <field name="document_type" />
+            </group>
+            <div name="load_proposal_box">
+                <button
+                        name="action_load_proposal"
+                        type="object"
+                        string="Load Proposal"
+                        class="oe_highlight"
+                    />
+            </div>
+            <field name="line_ids" colspan="4" nolabel="1">
+                <tree editable="bottom" create="0" delete="0">
+                    <field name="selected" />
+                    <field name="document_type" readonly="1" />
+                    <field name="student_id" />
+                    <field name="homeroom_id" />
+                    <field name="subject_id" />
+                    <field name="final_score" />
+                    <field name="minimum_score" />
+                </tree>
+                <form>
+                    <group col="2">
+                        <field name="selected" />
+                        <field name="document_type" readonly="1" />
+                        <field name="student_id" />
+                        <field name="homeroom_id" />
+                        <field name="subject_id" />
+                        <field name="final_score" />
+                        <field name="minimum_score" />
+                    </group>
+                </form>
+            </field>
+            <footer>
+                <button
+                        name="action_create_document"
+                        type="object"
+                        string="Create Documents"
+                        class="btn-primary"
+                    />
+                <button string="Cancel" class="btn-default" special="cancel" />
+            </footer>
+        </form>
+    </field>
+</record>
+
+<record id="create_remedial_enrichment_action" model="ir.actions.act_window">
+    <field name="name">Create from Report Card</field>
+    <field name="res_model">create_remedial_enrichment</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="create_remedial_enrichment_view_form" />
+    <field name="target">new</field>
+</record>
+</odoo>

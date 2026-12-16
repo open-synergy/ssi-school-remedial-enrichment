@@ -9,4 +9,11 @@
         parent="ssi_school.menu_school_classroom"
         sequence="70"
     />
+
+<menuitem
+        id="menu_remedial_enrichment_report"
+        name="Remedial &amp; Enrichment"
+        parent="ssi_school.menu_school_report"
+        sequence="30"
+    />
 </odoo>
