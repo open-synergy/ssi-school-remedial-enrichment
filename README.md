@@ -21,7 +21,7 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
-[ssi_school_remedial_enrichment](ssi_school_remedial_enrichment/) | 14.0.1.3.1 |  | School Remedial and Enrichment
+[ssi_school_remedial_enrichment](ssi_school_remedial_enrichment/) | 14.0.1.3.2 |  | School Remedial and Enrichment
 
 [//]: # (end addons)
 
