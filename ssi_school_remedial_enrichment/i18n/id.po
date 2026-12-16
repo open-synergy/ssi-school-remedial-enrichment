@@ -15,6 +15,40 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ssi_school_remedial_enrichment
+#: code:addons/ssi_school_remedial_enrichment/models/school_remedial_enrichment_session_attendance.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Add participant of remedial and enrichment session\n"
+"Database ID: %s\n"
+"Problem: Only a document that is on progress can be added to a session\n"
+"Solution: Approve the document first, or choose another document\n"
+msgstr ""
+"\n"
+"Konteks: Tambah peserta sesi remedial dan pengayaan\n"
+"ID Basis Data: %s\n"
+"Masalah: Hanya dokumen yang sedang dalam proses yang dapat ditambahkan ke "
+"sesi\n"
+"Solusi: Setujui dokumen terlebih dahulu, atau pilih dokumen lain\n"
+
+#. module: ssi_school_remedial_enrichment
+#: code:addons/ssi_school_remedial_enrichment/models/school_remedial_enrichment_session.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirm remedial and enrichment session\n"
+"Database ID: %s\n"
+"Problem: The session has no attendance line\n"
+"Solution: Fill the participants or add an attendance line, then confirm "
+"again\n"
+msgstr ""
+"\n"
+"Konteks: Konfirmasi sesi remedial dan pengayaan\n"
+"ID Basis Data: %s\n"
+"Masalah: Sesi tidak memiliki baris kehadiran\n"
+"Solusi: Isi peserta atau tambahkan baris kehadiran, lalu konfirmasi kembali\n"
+
+#. module: ssi_school_remedial_enrichment
 #: code:addons/ssi_school_remedial_enrichment/models/school_remedial_attempt.py:0
 #, python-format
 msgid ""
@@ -29,6 +63,24 @@ msgstr ""
 "ID Basis Data: %s\n"
 "Masalah: Percobaan hanya dapat dihapus selama remedial dalam proses\n"
 "Solusi: Mulai ulang remedial untuk mengubah percobaannya\n"
+
+#. module: ssi_school_remedial_enrichment
+#: code:addons/ssi_school_remedial_enrichment/models/school_remedial_enrichment_session.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Fill participants of remedial and enrichment session\n"
+"Database ID: %s\n"
+"Problem: The subject or the academic term is empty\n"
+"Solution: Fill the subject and the academic term, then fill the participants "
+"again\n"
+msgstr ""
+"\n"
+"Konteks: Isi peserta sesi remedial dan pengayaan\n"
+"ID Basis Data: %s\n"
+"Masalah: Mata pelajaran atau tahun ajaran semester kosong\n"
+"Solusi: Isi mata pelajaran dan tahun ajaran semester, lalu isi peserta "
+"kembali\n"
 
 #. module: ssi_school_remedial_enrichment
 #: code:addons/ssi_school_remedial_enrichment/models/school_enrichment.py:0
@@ -61,6 +113,59 @@ msgstr ""
 "ID Basis Data: %s\n"
 "Masalah: Hasil tidak lulus dan catatan tindak lanjut kosong\n"
 "Solusi: Isi catatan tindak lanjut, lalu selesaikan remedial kembali\n"
+
+#. module: ssi_school_remedial_enrichment
+#: code:addons/ssi_school_remedial_enrichment/models/school_remedial_enrichment_session_attendance.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save attendance of remedial and enrichment session\n"
+"Database ID: %s\n"
+"Problem: The document does not follow the type of the session\n"
+"Solution: Choose a remedial for a remedial session, or an enrichment for an "
+"enrichment session\n"
+msgstr ""
+"\n"
+"Konteks: Simpan kehadiran sesi remedial dan pengayaan\n"
+"ID Basis Data: %s\n"
+"Masalah: Dokumen tidak sesuai dengan jenis sesi\n"
+"Solusi: Pilih remedial untuk sesi remedial, atau pengayaan untuk sesi "
+"pengayaan\n"
+
+#. module: ssi_school_remedial_enrichment
+#: code:addons/ssi_school_remedial_enrichment/models/school_remedial_enrichment_session_attendance.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save attendance of remedial and enrichment session\n"
+"Database ID: %s\n"
+"Problem: The document has another subject or academic term than the session\n"
+"Solution: Choose a document of the subject and the academic term of the "
+"session\n"
+msgstr ""
+"\n"
+"Konteks: Simpan kehadiran sesi remedial dan pengayaan\n"
+"ID Basis Data: %s\n"
+"Masalah: Dokumen memiliki mata pelajaran atau tahun ajaran semester yang "
+"berbeda dari sesi\n"
+"Solusi: Pilih dokumen dengan mata pelajaran dan tahun ajaran semester yang "
+"sama dengan sesi\n"
+
+#. module: ssi_school_remedial_enrichment
+#: code:addons/ssi_school_remedial_enrichment/models/school_remedial_enrichment_session_attendance.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save attendance of remedial and enrichment session\n"
+"Database ID: %s\n"
+"Problem: The document is already a participant of this session\n"
+"Solution: Remove the duplicate line\n"
+msgstr ""
+"\n"
+"Konteks: Simpan kehadiran sesi remedial dan pengayaan\n"
+"ID Basis Data: %s\n"
+"Masalah: Dokumen sudah menjadi peserta sesi ini\n"
+"Solusi: Hapus baris yang ganda\n"
 
 #. module: ssi_school_remedial_enrichment
 #: code:addons/ssi_school_remedial_enrichment/models/school_enrichment.py:0
@@ -101,6 +206,22 @@ msgstr ""
 "baru\n"
 
 #. module: ssi_school_remedial_enrichment
+#: code:addons/ssi_school_remedial_enrichment/models/school_remedial_enrichment_session.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save remedial and enrichment session\n"
+"Database ID: %s\n"
+"Problem: The end time is not later than the start time\n"
+"Solution: Set an end time that is later than the start time\n"
+msgstr ""
+"\n"
+"Konteks: Simpan sesi remedial dan pengayaan\n"
+"ID Basis Data: %s\n"
+"Masalah: Waktu selesai tidak lebih akhir daripada waktu mulai\n"
+"Solusi: Atur waktu selesai yang lebih akhir daripada waktu mulai\n"
+
+#. module: ssi_school_remedial_enrichment
 #: code:addons/ssi_school_remedial_enrichment/models/school_remedial_attempt.py:0
 #, python-format
 msgid ""
@@ -135,6 +256,7 @@ msgstr ""
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__name
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__name
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__name
 msgid "# Document"
 msgstr "No. Dokumen"
 
@@ -144,9 +266,21 @@ msgid "# Remedial"
 msgstr "No. Remedial"
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session_attendance__session_id
+msgid "# Session"
+msgstr "# Sesi"
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial_enrichment_session_attendance__attendance_state__absent
+msgid "Absent"
+msgstr "Alpa"
+
+#. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__academic_term_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__academic_term_id
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__academic_term_id
 #: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_enrichment_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_remedial_enrichment_session_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_remedial_view_search
 msgid "Academic Term"
 msgstr "Periode Akademik"
@@ -164,6 +298,11 @@ msgid "Academic term of the selected report card line."
 msgstr "Periode akademik dari baris raport yang dipilih."
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__academic_term_id
+msgid "Academic term the session belongs to."
+msgstr "Tahun ajaran semester tempat sesi berada."
+
+#. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__academic_year_id
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__academic_year_id
 msgid "Academic year of the selected report card line."
@@ -172,48 +311,56 @@ msgstr "Tahun ajaran dari baris raport yang dipilih."
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_needaction
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_needaction
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__message_needaction
 msgid "Action Needed"
 msgstr "Perlu Tindakan"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__active_approval_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__active_approval_ids
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__active_approval_ids
 msgid "Active Approvals"
 msgstr "Persetujuan Aktif"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__active_approver_partner_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__active_approver_partner_ids
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__active_approver_partner_ids
 msgid "Active Partners"
 msgstr "Mitra Aktif"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__active_approver_user_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__active_approver_user_ids
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__active_approver_user_ids
 msgid "Active Users"
 msgstr "Pengguna Aktif"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__activity_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__activity_ids
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__activity_ids
 msgid "Activities"
 msgstr "Aktivitas"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr "Dekorasi Pengecualian Aktivitas"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__activity_state
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__activity_state
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__activity_state
 msgid "Activity State"
 msgstr "Status Aktivitas"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__activity_type_icon
 msgid "Activity Type Icon"
 msgstr "Ikon Jenis Aktivitas"
 
@@ -225,36 +372,42 @@ msgstr "Tantangan tambahan yang diberikan kepada siswa."
 #. module: ssi_school_remedial_enrichment
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_enrichment_all_group
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_all_group
+#: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_enrichment_session_all_group
 msgid "All"
 msgstr "Semua"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__allowed_policy_template_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__allowed_policy_template_ids
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__allowed_policy_template_ids
 msgid "Allowed Policy Templates"
 msgstr "Templat Kebijakan yang Diizinkan"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__approval_template_id
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__approval_template_id
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__approval_template_id
 msgid "Approval Configuration"
 msgstr "Konfigurasi Persetujuan"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__approval_template_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__approval_template_id
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__approval_template_id
 msgid "Approval Template"
 msgstr "Templat Persetujuan"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__approval_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__approval_ids
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__approval_ids
 msgid "Approvals"
 msgstr "Persetujuan"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__approve_ok
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__approve_ok
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__approve_ok
 msgid ""
 "Approve policy\n"
 "\n"
@@ -267,6 +420,7 @@ msgstr ""
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__approved
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__approved
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__approved
 msgid "Approved"
 msgstr "Disetujui"
 
@@ -279,6 +433,7 @@ msgstr "Tugas"
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__message_attachment_count
 msgid "Attachment Count"
 msgstr "Jumlah Lampiran"
 
@@ -299,50 +454,84 @@ msgstr ""
 "perusahaan."
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session_attendance__attendance_state
+msgid "Attendance"
+msgstr "Kehadiran"
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__attendance_ids
+msgid "Attendance of each participant of the session."
+msgstr "Kehadiran setiap peserta sesi."
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__attendance_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_remedial_enrichment_session_view_form
+msgid "Attendances"
+msgstr "Kehadiran"
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__attendee_count
+msgid "Attendee Count"
+msgstr "Jumlah Hadir"
+
+#. module: ssi_school_remedial_enrichment
+#: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_remedial_enrichment_session_view_form
+msgid "Attendees"
+msgstr "Peserta Hadir"
+
+#. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__approve_ok
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__approve_ok
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__approve_ok
 msgid "Can Approve"
 msgstr "Dapat Menyetujui"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__cancel_ok
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__cancel_ok
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__cancel_ok
 msgid "Can Cancel"
 msgstr "Dapat Membatalkan"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__confirm_ok
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__confirm_ok
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__confirm_ok
 msgid "Can Confirm"
 msgstr "Dapat Mengonfirmasi"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__done_ok
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__done_ok
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__done_ok
 msgid "Can Finished"
 msgstr "Dapat Diselesaikan"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__manual_number_ok
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__manual_number_ok
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__manual_number_ok
 msgid "Can Input Manual Document Number"
 msgstr "Dapat Mengisi Nomor Dokumen Manual"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__reject_ok
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__reject_ok
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__reject_ok
 msgid "Can Reject"
 msgstr "Dapat Menolak"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__restart_ok
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__restart_ok
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__restart_ok
 msgid "Can Restart"
 msgstr "Dapat Memulai Ulang"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__restart_approval_ok
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__restart_approval_ok
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__restart_approval_ok
 msgid "Can Restart Approval"
 msgstr "Dapat Memulai Ulang Persetujuan"
 
@@ -355,12 +544,14 @@ msgstr "Dapat Memulai"
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__cancel_reason_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__cancel_reason_id
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__cancel_reason_id
 msgid "Cancel Reason"
 msgstr "Alasan Pembatalan"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__cancel_ok
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__cancel_ok
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__cancel_ok
 msgid ""
 "Cancel policy\n"
 "\n"
@@ -373,6 +564,7 @@ msgstr ""
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_enrichment__state__cancel
 #: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial__state__cancel
+#: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial_enrichment_session__state__cancel
 msgid "Cancelled"
 msgstr "Dibatalkan"
 
@@ -394,20 +586,24 @@ msgstr "Perusahaan"
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__company_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__company_id
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__company_id
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_enrichment_company_group
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_company_group
+#: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_enrichment_session_company_group
 msgid "Company"
 msgstr "Perusahaan"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__company_partner_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__company_partner_id
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__company_partner_id
 msgid "Company Partner"
 msgstr "Mitra Perusahaan"
 
 #. module: ssi_school_remedial_enrichment
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_enrichment_company_child_group
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_company_child_group
+#: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_enrichment_session_company_child_group
 msgid "Company and All Child Companies"
 msgstr "Perusahaan dan Semua Anak Perusahaan"
 
@@ -426,6 +622,11 @@ msgstr ""
 "batas maksimum percobaan."
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__company_id
+msgid "Company the session belongs to."
+msgstr "Perusahaan tempat sesi berada."
+
+#. module: ssi_school_remedial_enrichment
 #: model:ir.model,name:ssi_school_remedial_enrichment.model_res_config_settings
 msgid "Config Settings"
 msgstr "Pengaturan Konfigurasi"
@@ -433,6 +634,7 @@ msgstr "Pengaturan Konfigurasi"
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__confirm_ok
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__confirm_ok
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__confirm_ok
 msgid ""
 "Confirm policy\n"
 "\n"
@@ -446,6 +648,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__create_uid
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__create_uid
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_attempt__create_uid
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__create_uid
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session_attendance__create_uid
 msgid "Created by"
 msgstr "Dibuat oleh"
 
@@ -453,6 +657,8 @@ msgstr "Dibuat oleh"
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__create_date
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__create_date
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_attempt__create_date
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__create_date
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session_attendance__create_date
 msgid "Created on"
 msgstr "Dibuat pada"
 
@@ -460,6 +666,7 @@ msgstr "Dibuat pada"
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__date
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__date
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_attempt__date
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__date
 msgid "Date"
 msgstr "Tanggal"
 
@@ -489,6 +696,11 @@ msgid "Date the remedial should be finished."
 msgstr "Tanggal remedial seharusnya selesai."
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__date
+msgid "Date the session takes place."
+msgstr "Tanggal sesi dilaksanakan."
+
+#. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__date_deadline
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__date_deadline
 msgid "Deadline"
@@ -500,6 +712,8 @@ msgstr "Tenggat"
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__display_name
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__display_name
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_attempt__display_name
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__display_name
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session_attendance__display_name
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_report_card_line__display_name
 msgid "Display Name"
 msgstr "Nama Tampilan"
@@ -507,12 +721,14 @@ msgstr "Nama Tampilan"
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_enrichment__state__done
 #: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial__state__done
+#: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial_enrichment_session__state__done
 msgid "Done"
 msgstr "Selesai"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__done_ok
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__done_ok
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__done_ok
 msgid ""
 "Done policy\n"
 "\n"
@@ -525,19 +741,42 @@ msgstr ""
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_enrichment__state__draft
 #: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial__state__draft
+#: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial_enrichment_session__state__draft
 msgid "Draft"
 msgstr "Draf"
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__time_end
+msgid "End Time"
+msgstr "Waktu Selesai"
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session_attendance__enrichment_id
+#: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial_enrichment_session__session_type__enrichment
 #: model:ir.ui.menu,name:ssi_school_remedial_enrichment.school_enrichment_menu
 #: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_enrichment_view_form
 msgid "Enrichment"
 msgstr "Pengayaan"
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session_attendance__enrichment_id
+msgid "Enrichment of the participant, for an enrichment session."
+msgstr "Pengayaan milik peserta, untuk sesi pengayaan."
+
+#. module: ssi_school_remedial_enrichment
 #: model:ir.actions.act_window,name:ssi_school_remedial_enrichment.school_enrichment_action
 msgid "Enrichments"
 msgstr "Pengayaan"
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial_enrichment_session_attendance__attendance_state__excused
+msgid "Excused"
+msgstr "Izin"
+
+#. module: ssi_school_remedial_enrichment
+#: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_remedial_enrichment_session_view_form
+msgid "Fill Participants"
+msgstr "Isi Peserta"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__final_score
@@ -595,30 +834,35 @@ msgstr ""
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__message_follower_ids
 msgid "Followers"
 msgstr "Pengikut"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__message_channel_ids
 msgid "Followers (Channels)"
 msgstr "Pengikut (Saluran)"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "Pengikut (Mitra)"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__activity_type_icon
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__activity_type_icon
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr "Ikon Font Awesome mis. fa-tasks"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__note
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__note
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__note
 msgid ""
 "Free-form note attached to the document, used for any additional remarks or "
 "information related to the transaction."
@@ -669,6 +913,8 @@ msgstr "Wali kelas dari rombel siswa."
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_attempt__id
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__id
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session_attendance__id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_report_card_line__id
 msgid "ID"
 msgstr "ID"
@@ -676,12 +922,14 @@ msgstr "ID"
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__activity_exception_icon
 msgid "Icon"
 msgstr "Ikon"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__activity_exception_icon
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__activity_exception_icon
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "Ikon untuk menunjukkan aktivitas pengecualian."
 
@@ -690,12 +938,15 @@ msgstr "Ikon untuk menunjukkan aktivitas pengecualian."
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__message_unread
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__message_needaction
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__message_unread
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__message_needaction
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__message_unread
 msgid "If checked, new messages require your attention."
 msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__message_has_error
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__message_has_error
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__message_has_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Jika dicentang, beberapa pesan mengalami kesalahan pengiriman."
 
@@ -714,8 +965,20 @@ msgstr "Nilai Awal"
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_is_follower
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_is_follower
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__message_is_follower
 msgid "Is Follower"
 msgstr "Adalah Pengikut"
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__session_type
+msgid ""
+"Kind of documents whose students attend the session. Remedial sessions take "
+"the participants from the running remedials, enrichment sessions from the "
+"running enrichments."
+msgstr ""
+"Jenis dokumen yang siswanya mengikuti sesi. Sesi remedial mengambil peserta "
+"dari remedial yang sedang berjalan, sesi pengayaan dari pengayaan yang "
+"sedang berjalan."
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__res_company__remedial_final_score_rule__last
@@ -728,6 +991,8 @@ msgstr "Percobaan Terakhir"
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment____last_update
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial____last_update
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_attempt____last_update
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session____last_update
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session_attendance____last_update
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_report_card_line____last_update
 msgid "Last Modified on"
 msgstr "Terakhir Diubah pada"
@@ -736,6 +1001,8 @@ msgstr "Terakhir Diubah pada"
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__write_uid
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__write_uid
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_attempt__write_uid
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__write_uid
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session_attendance__write_uid
 msgid "Last Updated by"
 msgstr "Terakhir Diperbarui oleh"
 
@@ -743,6 +1010,8 @@ msgstr "Terakhir Diperbarui oleh"
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__write_date
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__write_date
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_attempt__write_date
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__write_date
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session_attendance__write_date
 msgid "Last Updated on"
 msgstr "Terakhir Diperbarui pada"
 
@@ -757,14 +1026,21 @@ msgid "Learning objectives of the subject the remedial works on."
 msgstr "Tujuan pembelajaran mata pelajaran yang dikerjakan dalam remedial."
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__location
+msgid "Location"
+msgstr "Tempat"
+
+#. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__message_main_attachment_id
 msgid "Main Attachment"
 msgstr "Lampiran Utama"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__manual_number_ok
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__manual_number_ok
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__manual_number_ok
 msgid ""
 "Manual number assignment policy\n"
 "\n"
@@ -773,6 +1049,16 @@ msgstr ""
 "Kebijakan penetapan nomor manual\n"
 "\n"
 "* Jika aktif, pengguna dapat mengedit nomor dokumen"
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__material
+msgid "Material"
+msgstr "Materi"
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__material
+msgid "Material that is taught in the session."
+msgstr "Materi yang diajarkan dalam sesi."
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_res_company__remedial_max_attempt
@@ -795,12 +1081,14 @@ msgstr ""
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_has_error
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_has_error
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__message_has_error
 msgid "Message Delivery error"
 msgstr "Kesalahan Pengiriman Pesan"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_ids
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__message_ids
 msgid "Messages"
 msgstr "Pesan"
 
@@ -826,36 +1114,42 @@ msgstr ""
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "Batas Waktu Aktivitas Saya"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__need_validation
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__need_validation
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__need_validation
 msgid "Need Validation"
 msgstr "Perlu Validasi"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr "Batas Waktu Aktivitas Berikutnya"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__activity_summary
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__activity_summary
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__activity_summary
 msgid "Next Activity Summary"
 msgstr "Ringkasan Aktivitas Berikutnya"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__activity_type_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__activity_type_id
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__activity_type_id
 msgid "Next Activity Type"
 msgstr "Jenis Aktivitas Berikutnya"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__next_approval_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__next_approval_ids
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__next_approval_ids
 msgid "Next Approvals"
 msgstr "Persetujuan Berikutnya"
 
@@ -868,6 +1162,8 @@ msgstr "Tidak Lulus"
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__note
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__note
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_attempt__note
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__note
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session_attendance__note
 msgid "Note"
 msgstr "Catatan"
 
@@ -885,30 +1181,40 @@ msgstr ""
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__message_needaction_counter
 msgid "Number of Actions"
 msgstr "Jumlah Tindakan"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__message_has_error_counter
 msgid "Number of errors"
 msgstr "Jumlah kesalahan"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__message_needaction_counter
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__message_needaction_counter
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__message_needaction_counter
 msgid "Number of messages which requires an action"
 msgstr "Jumlah pesan yang memerlukan tindakan"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__message_has_error_counter
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__message_has_error_counter
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "Jumlah pesan dengan kesalahan pengiriman"
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__attendee_count
+msgid "Number of participants who were present in the session."
+msgstr "Jumlah peserta yang hadir dalam sesi."
+
+#. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__message_unread_counter
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__message_unread_counter
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__message_unread_counter
 msgid "Number of unread messages"
 msgstr "Jumlah pesan yang belum dibaca"
 
@@ -921,6 +1227,7 @@ msgstr "Dalam Proses"
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__company_partner_id
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__company_partner_id
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__company_partner_id
 msgid ""
 "Partner (res.partner) linked to the document's company\n"
 "\n"
@@ -952,6 +1259,11 @@ msgid "Peer Tutoring"
 msgstr "Tutor Sebaya"
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__location
+msgid "Place the session takes place."
+msgstr "Tempat sesi dilaksanakan."
+
+#. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__remedial_method
 msgid "Planned way of giving the remedial."
 msgstr "Cara pelaksanaan remedial yang direncanakan."
@@ -959,12 +1271,19 @@ msgstr "Cara pelaksanaan remedial yang direncanakan."
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__policy_template_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__policy_template_id
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__policy_template_id
 msgid "Policy Template"
 msgstr "Templat Kebijakan"
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial_enrichment_session_attendance__attendance_state__present
+msgid "Present"
+msgstr "Hadir"
+
+#. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__reject_ok
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__reject_ok
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__reject_ok
 msgid ""
 "Reject policy\n"
 "\n"
@@ -977,8 +1296,10 @@ msgstr ""
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__rejected
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__rejected
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__rejected
 #: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_enrichment__state__reject
 #: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial__state__reject
+#: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial_enrichment_session__state__reject
 msgid "Rejected"
 msgstr "Ditolak"
 
@@ -989,6 +1310,8 @@ msgid "Relearning"
 msgstr "Belajar Ulang"
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session_attendance__remedial_id
+#: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial_enrichment_session__session_type__remedial
 #: model:ir.ui.menu,name:ssi_school_remedial_enrichment.school_remedial_menu
 #: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_remedial_view_form
 msgid "Remedial"
@@ -998,6 +1321,11 @@ msgstr "Remedial"
 #: model:ir.ui.menu,name:ssi_school_remedial_enrichment.menu_remedial_enrichment_root
 msgid "Remedial & Enrichment"
 msgstr "Remedial & Pengayaan"
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.actions.act_window,name:ssi_school_remedial_enrichment.school_remedial_enrichment_session_action
+msgid "Remedial & Enrichment Sessions"
+msgstr "Sesi Remedial & Pengayaan"
 
 #. module: ssi_school_remedial_enrichment
 #: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.res_config_settings_view_form
@@ -1022,6 +1350,11 @@ msgid "Remedial Method"
 msgstr "Metode Remedial"
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session_attendance__remedial_id
+msgid "Remedial of the participant, for a remedial session."
+msgstr "Remedial milik peserta, untuk sesi remedial."
+
+#. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_attempt__remedial_id
 msgid "Remedial this attempt belongs to."
 msgstr "Remedial pemilik percobaan ini."
@@ -1040,18 +1373,21 @@ msgstr "Baris Raport"
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__user_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__user_id
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__user_id
 msgid "Responsible"
 msgstr "Penanggung Jawab"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__activity_user_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__activity_user_id
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__activity_user_id
 msgid "Responsible User"
 msgstr "Pengguna Penanggung Jawab"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__restart_approval_ok
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__restart_approval_ok
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__restart_approval_ok
 msgid ""
 "Restart approval policy\n"
 "\n"
@@ -1065,6 +1401,7 @@ msgstr ""
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__restart_ok
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__restart_ok
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__restart_ok
 msgid ""
 "Restart policy\n"
 "\n"
@@ -1094,6 +1431,7 @@ msgstr "Uji Ulang"
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__reviewer_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__reviewer_id
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__reviewer_id
 msgid "Reviewer"
 msgstr "Pemeriksa"
 
@@ -1128,9 +1466,25 @@ msgid "School Remedial"
 msgstr "Remedial Sekolah"
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.module.category,name:ssi_school_remedial_enrichment.school_remedial_enrichment_session_data_ownership_module_category
+#: model:ir.module.category,name:ssi_school_remedial_enrichment.school_remedial_enrichment_session_workflow_module_category
+msgid "School Remedial & Enrichment Session"
+msgstr "Sesi Remedial & Pengayaan Sekolah"
+
+#. module: ssi_school_remedial_enrichment
 #: model:ir.model,name:ssi_school_remedial_enrichment.model_school_remedial_attempt
 msgid "School Remedial Attempt"
 msgstr "Percobaan Remedial Sekolah"
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model,name:ssi_school_remedial_enrichment.model_school_remedial_enrichment_session
+msgid "School Remedial and Enrichment Session"
+msgstr "Sesi Remedial dan Pengayaan Sekolah"
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model,name:ssi_school_remedial_enrichment.model_school_remedial_enrichment_session_attendance
+msgid "School Remedial and Enrichment Session Attendance"
+msgstr "Kehadiran Sesi Remedial dan Pengayaan Sekolah"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model,name:ssi_school_remedial_enrichment.model_school_report_card_line
@@ -1167,9 +1521,40 @@ msgstr ""
 "akademik, mata pelajaran, nilai awal, dan KKM diambil dari baris ini."
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.ui.menu,name:ssi_school_remedial_enrichment.school_remedial_enrichment_session_menu
+#: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_remedial_enrichment_session_view_form
+msgid "Session"
+msgstr "Sesi"
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session_attendance__session_type
+msgid "Session Type"
+msgstr "Jenis Sesi"
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session_attendance__session_id
+msgid "Session this attendance belongs to."
+msgstr "Sesi tempat kehadiran ini berada."
+
+#. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_attempt__note
 msgid "Short note about the attempt."
 msgstr "Catatan singkat tentang percobaan."
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session_attendance__note
+msgid "Short note about the attendance."
+msgstr "Catatan singkat tentang kehadiran."
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial_enrichment_session_attendance__attendance_state__sick
+msgid "Sick"
+msgstr "Sakit"
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__time_start
+msgid "Start Time"
+msgstr "Waktu Mulai"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__open_ok
@@ -1186,12 +1571,14 @@ msgstr ""
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__state
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__state
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__state
 msgid "State"
 msgstr "Status"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__activity_state
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__activity_state
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__activity_state
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
@@ -1206,10 +1593,16 @@ msgstr ""
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__student_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__student_id
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session_attendance__student_id
 #: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_enrichment_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_remedial_view_search
 msgid "Student"
 msgstr "Siswa"
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session_attendance__student_id
+msgid "Student of the remedial or the enrichment."
+msgstr "Siswa pada remedial atau pengayaan."
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__student_id
@@ -1220,7 +1613,9 @@ msgstr "Siswa dari baris raport yang dipilih."
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__subject_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__subject_id
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__subject_id
 #: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_enrichment_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_remedial_enrichment_session_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_remedial_view_search
 msgid "Subject"
 msgstr "Mata Pelajaran"
@@ -1228,7 +1623,9 @@ msgstr "Mata Pelajaran"
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__teacher_id
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__teacher_id
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__teacher_id
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_enrichment_subject_teacher_group
+#: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_enrichment_session_subject_teacher_group
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_subject_teacher_group
 msgid "Subject Teacher"
 msgstr "Guru Mata Pelajaran"
@@ -1238,6 +1635,11 @@ msgstr "Guru Mata Pelajaran"
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__subject_id
 msgid "Subject of the selected report card line."
 msgstr "Mata pelajaran dari baris raport yang dipilih."
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__subject_id
+msgid "Subject taught in the session."
+msgstr "Mata pelajaran yang diajarkan dalam sesi."
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__teacher_id
@@ -1262,8 +1664,29 @@ msgstr ""
 "draf."
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__teacher_id
+msgid ""
+"Teacher who leads the session. It is filled with the teacher of the current "
+"user and can be changed in draft."
+msgstr ""
+"Guru yang memimpin sesi. Terisi dengan guru dari pengguna saat ini dan dapat "
+"diubah pada status draf."
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__time_end
+msgid "Time the session ends, in hours. It must be later than the start time."
+msgstr ""
+"Waktu sesi berakhir, dalam jam. Harus lebih akhir daripada waktu mulai."
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__time_start
+msgid "Time the session starts, in hours."
+msgstr "Waktu sesi dimulai, dalam jam."
+
+#. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__name
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__name
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__name
 msgid ""
 "Transaction/document number\n"
 "\n"
@@ -1287,25 +1710,40 @@ msgstr ""
 "* Transaksi dengan nomor selain '/' tidak dapat dihapus."
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__session_type
+#: model_terms:ir.ui.view,arch_db:ssi_school_remedial_enrichment.school_remedial_enrichment_session_view_search
+msgid "Type"
+msgstr "Jenis"
+
+#. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "Jenis aktivitas pengecualian pada catatan."
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session_attendance__session_type
+msgid "Type of the session of the attendance."
+msgstr "Jenis sesi dari kehadiran."
+
+#. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_unread
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_unread
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__message_unread
 msgid "Unread Messages"
 msgstr "Pesan yang Belum Dibaca"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__message_unread_counter
 msgid "Unread Messages Counter"
 msgstr "Penghitung Pesan yang Belum Dibaca"
 
 #. module: ssi_school_remedial_enrichment
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_enrichment_user_group
+#: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_enrichment_session_user_group
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_user_group
 msgid "User"
 msgstr "Pengguna"
@@ -1313,6 +1751,7 @@ msgstr "Pengguna"
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__user_id
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__user_id
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__user_id
 msgid ""
 "User that responsible for document\n"
 "\n"
@@ -1329,6 +1768,7 @@ msgstr ""
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__reviewer_id
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__reviewer_id
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__reviewer_id
 msgid ""
 "User that responsible to review document\n"
 "\n"
@@ -1342,17 +1782,20 @@ msgstr ""
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__active_approver_user_ids
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__active_approver_user_ids
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__active_approver_user_ids
 msgid "Users that can approve/reject document"
 msgstr "Pengguna yang dapat menyetujui/menolak dokumen"
 
 #. module: ssi_school_remedial_enrichment
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_enrichment_validator_group
+#: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_enrichment_session_validator_group
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_validator_group
 msgid "Validator"
 msgstr "Validator"
 
 #. module: ssi_school_remedial_enrichment
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_enrichment_viewer_group
+#: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_enrichment_session_viewer_group
 #: model:res.groups,name:ssi_school_remedial_enrichment.school_remedial_viewer_group
 msgid "Viewer"
 msgstr "Penampil"
@@ -1360,6 +1803,7 @@ msgstr "Penampil"
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_enrichment__state__confirm
 #: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial__state__confirm
+#: model:ir.model.fields.selection,name:ssi_school_remedial_enrichment.selection__school_remedial_enrichment_session__state__confirm
 msgid "Waiting for Approval"
 msgstr "Menunggu Persetujuan"
 
@@ -1371,18 +1815,26 @@ msgstr "Cara percobaan dilakukan."
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__website_message_ids
 #: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__website_message_ids
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__website_message_ids
 msgid "Website Messages"
 msgstr "Pesan Situs Web"
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__website_message_ids
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__website_message_ids
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__website_message_ids
 msgid "Website communication history"
 msgstr "Riwayat komunikasi situs web"
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session_attendance__attendance_state
+msgid "Whether the student was present, sick, excused or absent."
+msgstr "Apakah siswa hadir, sakit, izin, atau alpa."
+
+#. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__state
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__state
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__state
 msgid ""
 "Workflow status of the document\n"
 "\n"
