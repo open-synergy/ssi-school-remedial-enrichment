@@ -949,12 +949,14 @@ msgstr "Nilai Akhir"
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__final_score
 msgid ""
 "Final score decided by the final score rule of the company from the initial "
-"score and the attempts. It is only shown here; the score of the report card "
-"is not changed."
+"score and the attempts. It does not change any more once the remedial is "
+"Done, even if the rule of the company changes later. It is only shown here; "
+"the score of the report card is not changed."
 msgstr ""
 "Nilai akhir yang ditentukan oleh aturan nilai akhir perusahaan berdasarkan "
-"nilai awal dan percobaan. Nilai ini hanya ditampilkan di sini; nilai pada "
-"raport tidak diubah."
+"nilai awal dan percobaan. Nilai ini tidak berubah lagi setelah remedial "
+"Selesai, meskipun aturan perusahaan berubah kemudian. Nilai ini hanya "
+"ditampilkan di sini; nilai pada raport tidak diubah."
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_report_card_line__remedial_final_score
@@ -1741,17 +1743,21 @@ msgstr "Pemeriksa"
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_res_company__remedial_final_score_rule
 msgid ""
 "Rule that decides the final score of a remedial from its attempts. The "
-"initial score of the remedial is never overwritten, whatever the rule."
+"initial score of the remedial is never overwritten, whatever the rule. A "
+"change only applies to remedials that are not Done yet."
 msgstr ""
 "Aturan yang menentukan nilai akhir remedial dari percobaannya. Nilai awal "
-"remedial tidak pernah ditimpa, apa pun aturannya."
+"remedial tidak pernah ditimpa, apa pun aturannya. Perubahan hanya berlaku "
+"untuk remedial yang belum Selesai."
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_res_config_settings__remedial_final_score_rule
 msgid ""
-"Rule that decides the final score of a remedial of the selected company."
+"Rule that decides the final score of a remedial of the selected company. A "
+"change only applies to remedials that are not Done yet."
 msgstr ""
-"Aturan yang menentukan nilai akhir remedial pada perusahaan yang dipilih."
+"Aturan yang menentukan nilai akhir remedial pada perusahaan yang dipilih. "
+"Perubahan hanya berlaku untuk remedial yang belum Selesai."
 
 #. module: ssi_school_remedial_enrichment
 #: model:ir.model,name:ssi_school_remedial_enrichment.model_school_enrichment
