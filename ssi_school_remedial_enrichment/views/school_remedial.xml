@@ -141,4 +141,70 @@
         groups="school_remedial_viewer_group"
         sequence="10"
     />
+
+<record id="school_remedial_view_pivot" model="ir.ui.view">
+    <field name="name">school_remedial - pivot</field>
+    <field name="model">school_remedial</field>
+    <field name="arch" type="xml">
+        <pivot string="Remedial Recap" display_quantity="1">
+            <field name="homeroom_id" type="row" />
+            <field name="subject_id" type="col" />
+            <field name="final_score" type="measure" />
+        </pivot>
+    </field>
+</record>
+
+<record id="school_remedial_view_graph" model="ir.ui.view">
+    <field name="name">school_remedial - graph</field>
+    <field name="model">school_remedial</field>
+    <field name="arch" type="xml">
+        <graph string="Remedial Recap" type="bar">
+            <field name="subject_id" />
+            <field name="homeroom_id" />
+        </graph>
+    </field>
+</record>
+
+<record id="school_remedial_recap_action" model="ir.actions.act_window">
+    <field name="name">Remedial Recap</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">school_remedial</field>
+    <field name="view_mode">pivot,graph</field>
+</record>
+
+<menuitem
+        id="school_remedial_recap_menu"
+        name="Remedial Recap"
+        parent="menu_remedial_enrichment_report"
+        action="school_remedial_recap_action"
+        groups="school_remedial_viewer_group"
+        sequence="10"
+    />
+
+<record id="school_remedial_not_completed_action" model="ir.actions.act_window">
+    <field name="name">Not Completed Remedial</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">school_remedial</field>
+    <field name="view_mode">tree,form</field>
+    <field
+            name="domain"
+        >['|', ('state', 'in', ['confirm', 'open']), '&amp;', ('state', '=', 'done'), ('result', '=', 'not_passed')]</field>
+</record>
+
+<menuitem
+        id="school_remedial_not_completed_menu"
+        name="Not Completed Remedial"
+        parent="menu_remedial_enrichment_report"
+        action="school_remedial_not_completed_action"
+        groups="school_remedial_viewer_group"
+        sequence="30"
+    />
+<menuitem
+        id="create_remedial_enrichment_menu"
+        name="Create from Report Card"
+        parent="menu_remedial_enrichment_root"
+        action="create_remedial_enrichment_action"
+        groups="school_remedial_user_group,school_enrichment_user_group"
+        sequence="5"
+    />
 </odoo>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_report_card_view_form" model="ir.ui.view">
+    <field name="name">school_report_card form - remedial information</field>
+    <field name="model">school_report_card</field>
+    <field name="inherit_id" ref="ssi_school_academic.school_report_card_view_form" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath
+                    expr="//page[@name='subject']//field[@name='line_ids']/tree"
+                    position="inside"
+                >
+                <field name="remedial_state" optional="hide" />
+                <field name="remedial_final_score" optional="hide" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_report_card_line_view_form" model="ir.ui.view">
+    <field name="name">school_report_card_line form - remedial information</field>
+    <field name="model">school_report_card_line</field>
+    <field
+            name="inherit_id"
+            ref="ssi_school_academic.school_report_card_line_view_form"
+        />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//group[@name='line_group_1']" position="after">
+                <group name="line_remedial_group" col="2">
+                    <field name="remedial_state" />
+                    <field name="remedial_final_score" />
+                </group>
+            </xpath>
+        </data>
+    </field>
+</record>
+</odoo>

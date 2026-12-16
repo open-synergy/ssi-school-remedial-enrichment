@@ -1,0 +1,1115 @@
+# T-01: the `setup:` block replays before every scenario, so every unique
+# code is generated per replay and every scenario owns a fresh student,
+# subject and term. Aliases never carry over. The scenarios that change
+# the company settings restore them at their end.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "CRE Grade Type"
+        code: "EVAL: 'CREGT%d' % env['school_grade_type'].search_count([])"
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "CRE School"
+        code: "EVAL: 'CRESC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "CRE Academic Year"
+        code: "EVAL: 'CREAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create the academic term open for enrollment"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "academic_term"
+      values:
+        name: "CRE Term"
+        code: "EVAL: 'CRETM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: academic_year.id"
+        enrollment_state: "open"
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "CRE Grade"
+        code: "EVAL: 'CREGR%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+    - step: "Create the grade class"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "grade_class"
+      values:
+        name: "CRE Class"
+        code: "EVAL: 'CRECA%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+    - step: "Create the score component"
+      action: "create"
+      model: "school_score_component"
+      save_as: "component_1"
+      values:
+        name: "CRE UH 1"
+        code: "EVAL: 'CREC%d' % env['school_score_component'].search_count([])"
+        category: "daily_test"
+        sequence: 10
+    - step: "Create the mid-term score component"
+      action: "create"
+      model: "school_score_component"
+      save_as: "component_pts"
+      values:
+        name: "CRE PTS"
+        code: "EVAL: 'CREC%d' % env['school_score_component'].search_count([])"
+        category: "mid_term_exam"
+        sequence: 40
+    - step: "Create the mid-term report card type"
+      action: "create"
+      model: "school_report_card_type"
+      save_as: "mid_type"
+      values:
+        name: "CRE Mid-Term"
+        code: "EVAL: 'CRERT%d' % env['school_report_card_type'].search_count([])"
+        term_type: "mid_term"
+        average_weight: 70.0
+        average_component_ids:
+          - - 6
+            - 0
+            - - "REC: component_1.id"
+        weight_ids:
+          - - 0
+            - 0
+            - component_id: "REC: component_pts.id"
+              weight: 30.0
+    - step: "Create the Low subject taught in the grade"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_low"
+      values:
+        name: "CRE Low Subject"
+        code: "EVAL: 'CRESJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+        minimum_score_ids:
+          - - 0
+            - 0
+            - grade_id: "REC: grade.id"
+              minimum_score: 70.0
+    - step: "Create the Middle subject taught in the grade"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_mid"
+      values:
+        name: "CRE Middle Subject"
+        code: "EVAL: 'CRESJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+        minimum_score_ids:
+          - - 0
+            - 0
+            - grade_id: "REC: grade.id"
+              minimum_score: 70.0
+    - step: "Create the Edge subject taught in the grade"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_edge"
+      values:
+        name: "CRE Edge Subject"
+        code: "EVAL: 'CRESJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+        minimum_score_ids:
+          - - 0
+            - 0
+            - grade_id: "REC: grade.id"
+              minimum_score: 70.0
+    - step: "Create the High subject taught in the grade"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_high"
+      values:
+        name: "CRE High Subject"
+        code: "EVAL: 'CRESJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+        minimum_score_ids:
+          - - 0
+            - 0
+            - grade_id: "REC: grade.id"
+              minimum_score: 70.0
+    - step: "Create the No KKM subject taught in the grade"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_nokkm"
+      values:
+        name: "CRE No KKM Subject"
+        code: "EVAL: 'CRESJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+    - step: "Create the Unscored subject taught in the grade"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_unscored"
+      values:
+        name: "CRE Unscored Subject"
+        code: "EVAL: 'CRESJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+        minimum_score_ids:
+          - - 0
+            - 0
+            - grade_id: "REC: grade.id"
+              minimum_score: 70.0
+    - step: "Create the home address of the teacher"
+      action: "create"
+      model: "res.partner"
+      save_as: "teacher_partner"
+      values:
+        name: "CRE Teacher Home Address"
+    - step: "Create the employee of the teacher"
+      action: "create"
+      model: "hr.employee"
+      save_as: "teacher_employee"
+      values:
+        name: "CRE Teacher Employee"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: teacher_partner.id"
+    - step: "Create the teacher"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher"
+      values:
+        name: "CRE Teacher"
+        code: "EVAL: 'CRETC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: teacher_employee.id"
+    - step: "Create the user without any remedial or enrichment group"
+      action: "create"
+      model: "res.users"
+      save_as: "plain_user"
+      values:
+        name: "CRE Plain User"
+        login: "EVAL: 'cre_plain_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+    - step: "Create the homeroom led by the teacher"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        teacher_id: "REC: teacher.id"
+    - step: "Create the contact of the student"
+      action: "create"
+      model: "res.partner"
+      save_as: "student_contact"
+      values:
+        name: "CRE Student Contact"
+    - step: "Create the student"
+      action: "create"
+      model: "school_student"
+      save_as: "student"
+      values:
+        name: "CRE Student"
+        code: "EVAL: 'CREST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: student_contact.id"
+        school_id: "REC: school.id"
+    - step: "Create the enrollment of the student in the homeroom"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        homeroom_id: "REC: homeroom.id"
+        student_id: "REC: student.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Confirm the enrollment"
+      action: "call"
+      target: "enrollment"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the enrollment, which opens it"
+      action: "call"
+      target: "enrollment"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create the teaching assignment of the teacher"
+      action: "create"
+      model: "school_teaching_assignment"
+      save_as: "assignment"
+      values:
+        teacher_id: "REC: teacher.id"
+        academic_term_id: "REC: academic_term.id"
+    - step: "Create the main teaching line of the Low subject"
+      action: "create"
+      model: "school_teaching_assignment_line"
+      save_as: "teaching_line_low"
+      values:
+        assignment_id: "REC: assignment.id"
+        homeroom_id: "REC: homeroom.id"
+        subject_id: "REC: subject_low.id"
+        role: "main"
+        weekly_hours: 4
+    - step: "Create the main teaching line of the Edge subject"
+      action: "create"
+      model: "school_teaching_assignment_line"
+      save_as: "teaching_line_edge"
+      values:
+        assignment_id: "REC: assignment.id"
+        homeroom_id: "REC: homeroom.id"
+        subject_id: "REC: subject_edge.id"
+        role: "main"
+        weekly_hours: 4
+    - step: "Create the main teaching line of the High subject"
+      action: "create"
+      model: "school_teaching_assignment_line"
+      save_as: "teaching_line_high"
+      values:
+        assignment_id: "REC: assignment.id"
+        homeroom_id: "REC: homeroom.id"
+        subject_id: "REC: subject_high.id"
+        role: "main"
+        weekly_hours: 4
+    - step: "Create the report card of the student"
+      action: "create"
+      model: "school_report_card"
+      save_as: "card"
+      values:
+        enrollment_id: "REC: enrollment.id"
+        type_id: "REC: mid_type.id"
+        print_date: 2026-12-20
+        print_city: "Jakarta"
+        user_id: "REF: base.user_admin"
+    - step: "Generate the lines of the report card"
+      action: "call"
+      target: "card"
+      method: "action_generate_lines"
+      as_user: "base.user_admin"
+      refresh: true
+    - step: "Find the line of the Low subject"
+      action: "search"
+      model: "school_report_card_line"
+      domain:
+        - ["report_card_id", "=", "REC: card.id"]
+        - ["subject_id", "=", "REC: subject_low.id"]
+      save_as: "line_low"
+      expect_count: 1
+    - step: "Score the Low line with 60.0"
+      action: "write"
+      target: "line_low"
+      values:
+        final_score: 60.0
+        is_scored: true
+    - step: "Find the line of the Middle subject"
+      action: "search"
+      model: "school_report_card_line"
+      domain:
+        - ["report_card_id", "=", "REC: card.id"]
+        - ["subject_id", "=", "REC: subject_mid.id"]
+      save_as: "line_mid"
+      expect_count: 1
+    - step: "Score the Middle line with 75.0"
+      action: "write"
+      target: "line_mid"
+      values:
+        final_score: 75.0
+        is_scored: true
+    - step: "Find the line of the Edge subject"
+      action: "search"
+      model: "school_report_card_line"
+      domain:
+        - ["report_card_id", "=", "REC: card.id"]
+        - ["subject_id", "=", "REC: subject_edge.id"]
+      save_as: "line_edge"
+      expect_count: 1
+    - step: "Score the Edge line with 80.0"
+      action: "write"
+      target: "line_edge"
+      values:
+        final_score: 80.0
+        is_scored: true
+    - step: "Find the line of the High subject"
+      action: "search"
+      model: "school_report_card_line"
+      domain:
+        - ["report_card_id", "=", "REC: card.id"]
+        - ["subject_id", "=", "REC: subject_high.id"]
+      save_as: "line_high"
+      expect_count: 1
+    - step: "Score the High line with 95.0"
+      action: "write"
+      target: "line_high"
+      values:
+        final_score: 95.0
+        is_scored: true
+    - step: "Find the line of the No KKM subject"
+      action: "search"
+      model: "school_report_card_line"
+      domain:
+        - ["report_card_id", "=", "REC: card.id"]
+        - ["subject_id", "=", "REC: subject_nokkm.id"]
+      save_as: "line_nokkm"
+      expect_count: 1
+    - step: "Score the No KKM line with 50.0"
+      action: "write"
+      target: "line_nokkm"
+      values:
+        final_score: 50.0
+        is_scored: true
+    - step: "Find the line of the Unscored subject"
+      action: "search"
+      model: "school_report_card_line"
+      domain:
+        - ["report_card_id", "=", "REC: card.id"]
+        - ["subject_id", "=", "REC: subject_unscored.id"]
+      save_as: "line_unscored"
+      expect_count: 1
+    - step: "Create the cancel reason"
+      action: "create"
+      model: "base.cancel_reason"
+      save_as: "cancel_reason"
+      values:
+        name: "CRE Cancel Reason"
+        code: "EVAL: 'CRECR%d' % env['base.cancel_reason'].search_count([])"
+
+scenarios:
+  - name:
+      "Create from report card - Proposal under the minimum score and above the
+      threshold"
+    steps:
+      - step: "Open the wizard for the term with the type both"
+        action: "create"
+        model: "create_remedial_enrichment"
+        save_as: "wiz"
+        as_user: "base.user_admin"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          document_type: "both"
+      - step: "Load the proposal of wiz, the proposals are loaded"
+        action: "call"
+        target: "wiz"
+        method: "action_load_proposal"
+        as_user: "base.user_admin"
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+      - step: "Find the proposal of the low line in wiz"
+        action: "search"
+        model: "create_remedial_enrichment_line"
+        domain:
+          - ["wizard_id", "=", "REC: wiz.id"]
+          - ["report_card_line_id", "=", "REC: line_low.id"]
+        save_as: "prop_wiz_low"
+        expect_count: 1
+      - step: "The low line is proposed as remedial"
+        action: "assert"
+        target: "prop_wiz_low"
+        asserts:
+          document_type:
+            type: "value"
+            expected: "remedial"
+          selected:
+            type: "value"
+            expected: true
+      - step: "Find the proposal of the edge line in wiz"
+        action: "search"
+        model: "create_remedial_enrichment_line"
+        domain:
+          - ["wizard_id", "=", "REC: wiz.id"]
+          - ["report_card_line_id", "=", "REC: line_edge.id"]
+        save_as: "prop_wiz_edge"
+        expect_count: 1
+      - step: "The edge line is proposed as enrichment"
+        action: "assert"
+        target: "prop_wiz_edge"
+        asserts:
+          document_type:
+            type: "value"
+            expected: "enrichment"
+          selected:
+            type: "value"
+            expected: true
+      - step: "Find the proposal of the high line in wiz"
+        action: "search"
+        model: "create_remedial_enrichment_line"
+        domain:
+          - ["wizard_id", "=", "REC: wiz.id"]
+          - ["report_card_line_id", "=", "REC: line_high.id"]
+        save_as: "prop_wiz_high"
+        expect_count: 1
+      - step: "The high line is proposed as enrichment"
+        action: "assert"
+        target: "prop_wiz_high"
+        asserts:
+          document_type:
+            type: "value"
+            expected: "enrichment"
+          selected:
+            type: "value"
+            expected: true
+      - step: "Find the proposal of the mid line in wiz"
+        action: "search"
+        model: "create_remedial_enrichment_line"
+        domain:
+          - ["wizard_id", "=", "REC: wiz.id"]
+          - ["report_card_line_id", "=", "REC: line_mid.id"]
+        save_as: "prop_wiz_mid"
+        expect_count: 0
+      - step: "Find the proposal of the nokkm line in wiz"
+        action: "search"
+        model: "create_remedial_enrichment_line"
+        domain:
+          - ["wizard_id", "=", "REC: wiz.id"]
+          - ["report_card_line_id", "=", "REC: line_nokkm.id"]
+        save_as: "prop_wiz_nokkm"
+        expect_count: 0
+      - step: "Find the proposal of the unscored line in wiz"
+        action: "search"
+        model: "create_remedial_enrichment_line"
+        domain:
+          - ["wizard_id", "=", "REC: wiz.id"]
+          - ["report_card_line_id", "=", "REC: line_unscored.id"]
+        save_as: "prop_wiz_unscored"
+        expect_count: 0
+
+  - name: "Create from report card - Fixed threshold, subject and type filter"
+    steps:
+      - step: "Set the enrichment threshold of the company"
+        action: "write"
+        target: "company"
+        values:
+          enrichment_threshold_method: "fixed"
+          enrichment_threshold_value: 90.0
+      - step: "Open the wizard for the term with the type both"
+        action: "create"
+        model: "create_remedial_enrichment"
+        save_as: "wiz_both"
+        as_user: "base.user_admin"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          document_type: "both"
+      - step: "Load the proposal of wiz_both, the proposals are loaded"
+        action: "call"
+        target: "wiz_both"
+        method: "action_load_proposal"
+        as_user: "base.user_admin"
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+      - step: "Find the proposal of the low line in wiz_both"
+        action: "search"
+        model: "create_remedial_enrichment_line"
+        domain:
+          - ["wizard_id", "=", "REC: wiz_both.id"]
+          - ["report_card_line_id", "=", "REC: line_low.id"]
+        save_as: "prop_wiz_both_low"
+        expect_count: 1
+      - step: "The low line is proposed as remedial"
+        action: "assert"
+        target: "prop_wiz_both_low"
+        asserts:
+          document_type:
+            type: "value"
+            expected: "remedial"
+          selected:
+            type: "value"
+            expected: true
+      - step: "Find the proposal of the edge line in wiz_both"
+        action: "search"
+        model: "create_remedial_enrichment_line"
+        domain:
+          - ["wizard_id", "=", "REC: wiz_both.id"]
+          - ["report_card_line_id", "=", "REC: line_edge.id"]
+        save_as: "prop_wiz_both_edge"
+        expect_count: 0
+      - step: "Find the proposal of the high line in wiz_both"
+        action: "search"
+        model: "create_remedial_enrichment_line"
+        domain:
+          - ["wizard_id", "=", "REC: wiz_both.id"]
+          - ["report_card_line_id", "=", "REC: line_high.id"]
+        save_as: "prop_wiz_both_high"
+        expect_count: 1
+      - step: "The high line is proposed as enrichment"
+        action: "assert"
+        target: "prop_wiz_both_high"
+        asserts:
+          document_type:
+            type: "value"
+            expected: "enrichment"
+          selected:
+            type: "value"
+            expected: true
+      - step: "Open the wizard for the term with the type enrichment"
+        action: "create"
+        model: "create_remedial_enrichment"
+        save_as: "wiz_enr"
+        as_user: "base.user_admin"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          document_type: "enrichment"
+      - step: "Load the proposal of wiz_enr, the proposals are loaded"
+        action: "call"
+        target: "wiz_enr"
+        method: "action_load_proposal"
+        as_user: "base.user_admin"
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Find the proposal of the high line in wiz_enr"
+        action: "search"
+        model: "create_remedial_enrichment_line"
+        domain:
+          - ["wizard_id", "=", "REC: wiz_enr.id"]
+          - ["report_card_line_id", "=", "REC: line_high.id"]
+        save_as: "prop_wiz_enr_high"
+        expect_count: 1
+      - step: "The high line is proposed as enrichment"
+        action: "assert"
+        target: "prop_wiz_enr_high"
+        asserts:
+          document_type:
+            type: "value"
+            expected: "enrichment"
+          selected:
+            type: "value"
+            expected: true
+      - step: "Find the proposal of the low line in wiz_enr"
+        action: "search"
+        model: "create_remedial_enrichment_line"
+        domain:
+          - ["wizard_id", "=", "REC: wiz_enr.id"]
+          - ["report_card_line_id", "=", "REC: line_low.id"]
+        save_as: "prop_wiz_enr_low"
+        expect_count: 0
+      - step: "Open the wizard for the term with the type remedial"
+        action: "create"
+        model: "create_remedial_enrichment"
+        save_as: "wiz_rem"
+        as_user: "base.user_admin"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          document_type: "remedial"
+      - step: "Load the proposal of wiz_rem, the proposals are loaded"
+        action: "call"
+        target: "wiz_rem"
+        method: "action_load_proposal"
+        as_user: "base.user_admin"
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Find the proposal of the low line in wiz_rem"
+        action: "search"
+        model: "create_remedial_enrichment_line"
+        domain:
+          - ["wizard_id", "=", "REC: wiz_rem.id"]
+          - ["report_card_line_id", "=", "REC: line_low.id"]
+        save_as: "prop_wiz_rem_low"
+        expect_count: 1
+      - step: "The low line is proposed as remedial"
+        action: "assert"
+        target: "prop_wiz_rem_low"
+        asserts:
+          document_type:
+            type: "value"
+            expected: "remedial"
+          selected:
+            type: "value"
+            expected: true
+      - step: "Open the wizard for the term with the type both"
+        action: "create"
+        model: "create_remedial_enrichment"
+        save_as: "wiz_sub"
+        as_user: "base.user_admin"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          document_type: "both"
+          subject_id: "REC: subject_low.id"
+      - step: "Load the proposal of wiz_sub, the proposals are loaded"
+        action: "call"
+        target: "wiz_sub"
+        method: "action_load_proposal"
+        as_user: "base.user_admin"
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Find the proposal of the low line in wiz_sub"
+        action: "search"
+        model: "create_remedial_enrichment_line"
+        domain:
+          - ["wizard_id", "=", "REC: wiz_sub.id"]
+          - ["report_card_line_id", "=", "REC: line_low.id"]
+        save_as: "prop_wiz_sub_low"
+        expect_count: 1
+      - step: "The low line is proposed as remedial"
+        action: "assert"
+        target: "prop_wiz_sub_low"
+        asserts:
+          document_type:
+            type: "value"
+            expected: "remedial"
+          selected:
+            type: "value"
+            expected: true
+      - step: "Set the enrichment threshold of the company"
+        action: "write"
+        target: "company"
+        values:
+          enrichment_threshold_method: "above_minimum"
+          enrichment_threshold_value: 10.0
+
+  - name: "Create from report card - Create the ticked proposals only"
+    steps:
+      - step: "Open the wizard for the term with the type both"
+        action: "create"
+        model: "create_remedial_enrichment"
+        save_as: "wiz"
+        as_user: "base.user_admin"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          document_type: "both"
+      - step: "Load the proposal of wiz, the proposals are loaded"
+        action: "call"
+        target: "wiz"
+        method: "action_load_proposal"
+        as_user: "base.user_admin"
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+      - step: "Find the proposal of the edge line in wiz"
+        action: "search"
+        model: "create_remedial_enrichment_line"
+        domain:
+          - ["wizard_id", "=", "REC: wiz.id"]
+          - ["report_card_line_id", "=", "REC: line_edge.id"]
+        save_as: "prop_wiz_edge"
+        expect_count: 1
+      - step: "The edge line is proposed as enrichment"
+        action: "assert"
+        target: "prop_wiz_edge"
+        asserts:
+          document_type:
+            type: "value"
+            expected: "enrichment"
+          selected:
+            type: "value"
+            expected: true
+      - step: "Untick the proposal of the Edge line"
+        action: "write"
+        target: "prop_wiz_edge"
+        values:
+          selected: false
+      - step: "Create the documents of the ticked proposals"
+        action: "call"
+        target: "wiz"
+        method: "action_create_document"
+        as_user: "base.user_admin"
+      - step: "Find the remedial of the low line"
+        action: "search"
+        model: "school_remedial"
+        domain:
+          - ["report_card_line_id", "=", "REC: line_low.id"]
+        save_as: "school_remedial_low"
+        expect_count: 1
+      - step: "The remedial is a draft of the student and the subject"
+        action: "assert"
+        target: "school_remedial_low"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+          student_id:
+            type: "m2o"
+            expected: "REC: student"
+          subject_id:
+            type: "m2o"
+            expected: "REC: subject_low"
+          teacher_id:
+            type: "m2o"
+            expected: "REC: teacher"
+      - step: "Find the enrichment of the high line"
+        action: "search"
+        model: "school_enrichment"
+        domain:
+          - ["report_card_line_id", "=", "REC: line_high.id"]
+        save_as: "school_enrichment_high"
+        expect_count: 1
+      - step: "The enrichment is a draft"
+        action: "assert"
+        target: "school_enrichment_high"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Find the enrichment of the edge line"
+        action: "search"
+        model: "school_enrichment"
+        domain:
+          - ["report_card_line_id", "=", "REC: line_edge.id"]
+        save_as: "school_enrichment_edge"
+        expect_count: 0
+      - step: "Find the remedial of the edge line"
+        action: "search"
+        model: "school_remedial"
+        domain:
+          - ["report_card_line_id", "=", "REC: line_edge.id"]
+        save_as: "school_remedial_edge"
+        expect_count: 0
+
+  - name: "Create from report card - Running again makes no duplicate"
+    steps:
+      - step: "Open the wizard for the term with the type both"
+        action: "create"
+        model: "create_remedial_enrichment"
+        save_as: "wiz_1"
+        as_user: "base.user_admin"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          document_type: "both"
+      - step: "Load the proposal of wiz_1, the proposals are loaded"
+        action: "call"
+        target: "wiz_1"
+        method: "action_load_proposal"
+        as_user: "base.user_admin"
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+      - step: "Create all the documents"
+        action: "call"
+        target: "wiz_1"
+        method: "action_create_document"
+        as_user: "base.user_admin"
+      - step: "Open the wizard for the term with the type both"
+        action: "create"
+        model: "create_remedial_enrichment"
+        save_as: "wiz_2"
+        as_user: "base.user_admin"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          document_type: "both"
+      - step: "Load the proposal of wiz_2, every line already has a document"
+        action: "call"
+        target: "wiz_2"
+        method: "action_load_proposal"
+        as_user: "base.user_admin"
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0
+      - step: "Find the remedial made by the first wizard"
+        action: "search"
+        model: "school_remedial"
+        domain:
+          - ["report_card_line_id", "=", "REC: line_low.id"]
+        save_as: "rem"
+        expect_count: 1
+      - step: "Cancel the remedial through the reason wizard"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "rem"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: cancel_reason.id"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "Open the wizard for the term with the type both"
+        action: "create"
+        model: "create_remedial_enrichment"
+        save_as: "wiz_3"
+        as_user: "base.user_admin"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          document_type: "both"
+      - step: "Load the proposal of wiz_3, the cancelled remedial is proposed again"
+        action: "call"
+        target: "wiz_3"
+        method: "action_load_proposal"
+        as_user: "base.user_admin"
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Find the proposal of the low line in wiz_3"
+        action: "search"
+        model: "create_remedial_enrichment_line"
+        domain:
+          - ["wizard_id", "=", "REC: wiz_3.id"]
+          - ["report_card_line_id", "=", "REC: line_low.id"]
+        save_as: "prop_wiz_3_low"
+        expect_count: 1
+      - step: "The low line is proposed as remedial"
+        action: "assert"
+        target: "prop_wiz_3_low"
+        asserts:
+          document_type:
+            type: "value"
+            expected: "remedial"
+          selected:
+            type: "value"
+            expected: true
+
+  - name: "Create from report card - Ticked proposal that already has a document"
+    steps:
+      - step: "Open the wizard for the term with the type both"
+        action: "create"
+        model: "create_remedial_enrichment"
+        save_as: "wiz_1"
+        as_user: "base.user_admin"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          document_type: "both"
+      - step: "Load the proposal of wiz_1, the proposals are loaded"
+        action: "call"
+        target: "wiz_1"
+        method: "action_load_proposal"
+        as_user: "base.user_admin"
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+      - step: "Open the wizard for the term with the type both"
+        action: "create"
+        model: "create_remedial_enrichment"
+        save_as: "wiz_2"
+        as_user: "base.user_admin"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          document_type: "both"
+      - step: "Load the proposal of wiz_2, the proposals are loaded"
+        action: "call"
+        target: "wiz_2"
+        method: "action_load_proposal"
+        as_user: "base.user_admin"
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+      - step: "The first wizard creates all the documents"
+        action: "call"
+        target: "wiz_1"
+        method: "action_create_document"
+        as_user: "base.user_admin"
+      - step: "The second wizard finds nothing left to create"
+        action: "call"
+        target: "wiz_2"
+        method: "action_create_document"
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains: "already has an active document"
+      - step: "Open the wizard for the term with the type both"
+        action: "create"
+        model: "create_remedial_enrichment"
+        save_as: "wiz_empty"
+        as_user: "base.user_admin"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          document_type: "both"
+      - step: "A wizard without proposals has nothing to create"
+        action: "call"
+        target: "wiz_empty"
+        method: "action_create_document"
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains: "No proposal is ticked"
+
+  - name: "Create from report card - Remedial information of the report card line"
+    steps:
+      - step: "The line has no remedial yet"
+        action: "assert"
+        target: "line_low"
+        asserts:
+          remedial_state:
+            type: "value"
+            operator: "is_falsy"
+          remedial_final_score:
+            type: "value"
+            expected: 0.0
+      - step: "Create the remedial from the line"
+        action: "create"
+        model: "school_remedial"
+        save_as: "rem"
+        values:
+          report_card_line_id: "REC: line_low.id"
+          user_id: "REF: base.user_admin"
+      - step: "The line shows the draft remedial and its score"
+        action: "assert"
+        target: "line_low"
+        asserts:
+          remedial_state:
+            type: "value"
+            expected: "draft"
+          remedial_final_score:
+            type: "value"
+            expected: 60.0
+      - step: "Confirm the remedial"
+        action: "call"
+        target: "rem"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the remedial, which opens it"
+        action: "call"
+        target: "rem"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Record the attempt of 80"
+        action: "create"
+        model: "school_remedial_attempt"
+        values:
+          remedial_id: "REC: rem.id"
+          date: 2026-12-07
+          method: "retest"
+          score: 80.0
+      - step: "The line shows the final score of the remedial, capped at the minimum"
+        action: "assert"
+        target: "line_low"
+        asserts:
+          remedial_state:
+            type: "value"
+            expected: "open"
+          remedial_final_score:
+            type: "value"
+            expected: 70.0
+          final_score:
+            type: "value"
+            expected: 60.0
+      - step: "Cancel the remedial through the reason wizard"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "rem"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: cancel_reason.id"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "The line no longer shows a remedial"
+        action: "assert"
+        target: "line_low"
+        asserts:
+          remedial_state:
+            type: "value"
+            operator: "is_falsy"
+          remedial_final_score:
+            type: "value"
+            expected: 0.0
+          final_score:
+            type: "value"
+            expected: 60.0
+
+  - name: "Create from report card - Settings of the enrichment threshold"
+    steps:
+      - step: "Open the Settings form and set the enrichment fields"
+        action: "form"
+        model: "res.config.settings"
+        save_as: "settings"
+        values:
+          enrichment_threshold_method: "fixed"
+          enrichment_threshold_value: 88.0
+      - step: "Apply the settings"
+        action: "call"
+        target: "settings"
+        method: "execute"
+      - step: "The company received the values"
+        action: "assert"
+        target: "company"
+        asserts:
+          enrichment_threshold_method:
+            type: "value"
+            expected: "fixed"
+          enrichment_threshold_value:
+            type: "value"
+            expected: 88.0
+      - step: "Set the enrichment threshold of the company"
+        action: "write"
+        target: "company"
+        values:
+          enrichment_threshold_method: "above_minimum"
+          enrichment_threshold_value: 10.0
+
+  - name: "Create from report card - User without remedial or enrichment group"
+    steps:
+      - step: "A user without the User groups cannot open the wizard"
+        action: "create"
+        model: "create_remedial_enrichment"
+        as_user: "plain_user"
+        values:
+          academic_term_id: "REC: academic_term.id"
+        expect_error:
+          type: "AccessError"
+          message_contains: "create_remedial_enrichment"

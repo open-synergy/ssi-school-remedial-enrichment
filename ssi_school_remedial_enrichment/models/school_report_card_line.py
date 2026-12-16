@@ -2,11 +2,67 @@
 # Copyright 2026 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import api, models
+from odoo import api, fields, models
+
+REMEDIAL_STATES = [
+    ("draft", "Draft"),
+    ("confirm", "Waiting for Approval"),
+    ("reject", "Rejected"),
+    ("open", "On Progress"),
+    ("done", "Done"),
+    ("cancel", "Cancelled"),
+]
 
 
 class SchoolReportCardLine(models.Model):
     _inherit = "school_report_card_line"
+
+    # Remedial information of the line, shown on the report card.
+
+    remedial_ids = fields.One2many(
+        string="Remedials",
+        comodel_name="school_remedial",
+        inverse_name="report_card_line_id",
+        readonly=True,
+        help="Remedials made from this line of the report card.",
+    )
+    remedial_state = fields.Selection(
+        string="Remedial Status",
+        selection=REMEDIAL_STATES,
+        compute="_compute_remedial_info",
+        compute_sudo=True,
+        help="Status of the latest remedial of this line that is "
+        "neither cancelled nor rejected. It is empty when the line has "
+        "no such remedial. It is shown only; it never changes the "
+        "score of the report card.",
+    )
+    remedial_final_score = fields.Float(
+        string="Remedial Final Score",
+        compute="_compute_remedial_info",
+        compute_sudo=True,
+        help="Final score of the latest remedial of this line that is "
+        "neither cancelled nor rejected, or 0 when there is none. The "
+        "Final Score of the line itself is not changed.",
+    )
+
+    @api.depends(
+        "remedial_ids.state",
+        "remedial_ids.final_score",
+        "remedial_ids.date",
+    )
+    def _compute_remedial_info(self):
+        """Show the status and the final score of the active remedial.
+
+        The latest remedial that is neither cancelled nor rejected is
+        used. Without one the status is empty and the score is 0.
+        """
+        for record in self:
+            remedials = record.remedial_ids.filtered(
+                lambda r: r.state not in ("cancel", "reject")
+            ).sorted(key=lambda r: (r.date, r.id), reverse=True)
+            latest = remedials[:1]
+            record.remedial_state = latest.state if latest else False
+            record.remedial_final_score = latest.final_score if latest else 0.0
 
     # The line has no name of its own, so the dropdown of a remedial
     # could only show ``school_report_card_line,<id>``. It shows the

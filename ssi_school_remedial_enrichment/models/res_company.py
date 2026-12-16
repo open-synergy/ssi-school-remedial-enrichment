@@ -6,6 +6,11 @@ from odoo import fields, models
 
 from .school_remedial import FINAL_SCORE_RULES
 
+ENRICHMENT_THRESHOLD_METHODS = [
+    ("fixed", "Fixed Score"),
+    ("above_minimum", "Above Minimum Score"),
+]
+
 
 class ResCompany(models.Model):
     _inherit = "res.company"
@@ -26,4 +31,21 @@ class ResCompany(models.Model):
         default=3,
         help="Maximum number of attempts one remedial may record. Zero "
         "means there is no limit.",
+    )
+    enrichment_threshold_method = fields.Selection(
+        string="Enrichment Threshold Method",
+        selection=ENRICHMENT_THRESHOLD_METHODS,
+        default="above_minimum",
+        required=True,
+        help="How the score that earns an enrichment proposal is "
+        "decided. Fixed Score uses the threshold value as the score. "
+        "Above Minimum Score adds the threshold value to the minimum "
+        "score of each report card line.",
+    )
+    enrichment_threshold_value = fields.Float(
+        string="Enrichment Threshold Value",
+        default=10.0,
+        help="Score used by the threshold method. With Fixed Score it "
+        "is the score itself; with Above Minimum Score it is the "
+        "margin added to the minimum score of the line.",
     )
