@@ -4,5 +4,7 @@
 
 from . import test_school_remedial
 from . import test_school_enrichment
+from . import test_school_remedial_enrichment_session
 from . import test_ui_school_remedial
 from . import test_ui_school_enrichment
+from . import test_ui_school_remedial_enrichment_session

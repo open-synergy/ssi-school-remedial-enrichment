@@ -33,6 +33,19 @@ result. An enrichment never changes any score: the initial score is copied
 once from the report card line, and the score of the report card is never
 written.
 
+Remedial and Enrichment Session
+===============================
+
+Manages the meetings in which several students attend a remedial or an
+enrichment at once. The subject teacher schedules a session for one subject
+in one academic term, with the date, the time, the place and the material.
+The participants are filled in from the remedials, or the enrichments for an
+enrichment session, that are on progress with the same subject and academic
+term, and the teacher records the attendance of each participant as present,
+sick, excused or absent. The session needs at least one attendance line and is
+finished when the curriculum validator approves it. A session never changes a
+remedial, an enrichment or any score.
+
 Work Instruction
 ================
 
@@ -53,6 +66,15 @@ Work Instruction
 * `Finish an Enrichment <docs/school_enrichment/06-done.md>`_
 * `Cancel an Enrichment <docs/school_enrichment/07-cancel.md>`_
 * `Restart an Enrichment <docs/school_enrichment/08-restart.md>`_
+* `Create a Remedial and Enrichment Session <docs/school_remedial_enrichment_session/01-create.md>`_
+* `Fill the Participants of a Remedial and Enrichment Session <docs/school_remedial_enrichment_session/02-fill-participants.md>`_
+* `Record the Attendance of a Remedial and Enrichment Session <docs/school_remedial_enrichment_session/03-record-attendance.md>`_
+* `Confirm a Remedial and Enrichment Session <docs/school_remedial_enrichment_session/04-confirm.md>`_
+* `Approve a Remedial and Enrichment Session <docs/school_remedial_enrichment_session/05-approve.md>`_
+* `Reject a Remedial and Enrichment Session <docs/school_remedial_enrichment_session/06-reject.md>`_
+* `Restart the Approval of a Remedial and Enrichment Session <docs/school_remedial_enrichment_session/07-restart-approval.md>`_
+* `Cancel a Remedial and Enrichment Session <docs/school_remedial_enrichment_session/08-cancel.md>`_
+* `Restart a Remedial and Enrichment Session <docs/school_remedial_enrichment_session/09-restart.md>`_
 
 
 Installation

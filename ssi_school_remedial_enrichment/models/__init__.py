@@ -9,4 +9,6 @@ from . import (  # noqa: F401
     school_enrichment,
     school_remedial,
     school_remedial_attempt,
+    school_remedial_enrichment_session,
+    school_remedial_enrichment_session_attendance,
 )
