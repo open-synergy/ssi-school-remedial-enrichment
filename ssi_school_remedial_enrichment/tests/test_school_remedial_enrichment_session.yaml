@@ -1,0 +1,1169 @@
+# T-01: the `setup:` block replays before every scenario, so every unique
+# code and login is generated per replay and aliases never carry over.
+# Every scenario therefore owns a fresh structure, three students, two
+# subjects and the remedials and enrichments they need.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "REM Grade Type"
+        code: "EVAL: 'REMGT%d' % env['school_grade_type'].search_count([])"
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "REM School"
+        code: "EVAL: 'REMSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "REM Academic Year"
+        code: "EVAL: 'REMAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create the academic term open for enrollment"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "academic_term"
+      values:
+        name: "REM Term"
+        code: "EVAL: 'REMTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: academic_year.id"
+        enrollment_state: "open"
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "REM Grade"
+        code: "EVAL: 'REMGR%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+    - step: "Create the grade class"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "grade_class"
+      values:
+        name: "REM Class"
+        code: "EVAL: 'REMCA%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+    - step: "Create the score component"
+      action: "create"
+      model: "school_score_component"
+      save_as: "component_1"
+      values:
+        name: "REM UH 1"
+        code: "EVAL: 'REMC%d' % env['school_score_component'].search_count([])"
+        category: "daily_test"
+        sequence: 10
+    - step: "Create the mid-term score component"
+      action: "create"
+      model: "school_score_component"
+      save_as: "component_pts"
+      values:
+        name: "REM PTS"
+        code: "EVAL: 'REMC%d' % env['school_score_component'].search_count([])"
+        category: "mid_term_exam"
+        sequence: 40
+    - step: "Create the mid-term report card type"
+      action: "create"
+      model: "school_report_card_type"
+      save_as: "mid_type"
+      values:
+        name: "REM Mid-Term"
+        code: "EVAL: 'REMRT%d' % env['school_report_card_type'].search_count([])"
+        term_type: "mid_term"
+        average_weight: 70.0
+        average_component_ids:
+          - - 6
+            - 0
+            - - "REC: component_1.id"
+        weight_ids:
+          - - 0
+            - 0
+            - component_id: "REC: component_pts.id"
+              weight: 30.0
+    - step: "Create the subject taught in the grade, with a minimum score of 70"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject"
+      values:
+        name: "REM Subject"
+        code: "EVAL: 'REMSJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+        minimum_score_ids:
+          - - 0
+            - 0
+            - grade_id: "REC: grade.id"
+              minimum_score: 70.0
+    - step: "Create the other subject taught in the grade"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_b"
+      values:
+        name: "REM Other Subject"
+        code: "EVAL: 'REMSJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+        minimum_score_ids:
+          - - 0
+            - 0
+            - grade_id: "REC: grade.id"
+              minimum_score: 70.0
+    - step: "Create the home address of the subject teacher"
+      action: "create"
+      model: "res.partner"
+      save_as: "subject_partner"
+      values:
+        name: "REM Subject Teacher Home Address"
+    - step: "Create the user REM Subject Teacher User"
+      action: "create"
+      model: "res.users"
+      save_as: "subject_user"
+      values:
+        name: "REM Subject Teacher User"
+        login: "EVAL: 'rem_subject_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF:
+                ssi_school_remedial_enrichment.school_remedial_enrichment_session_user_group"
+              - "REF:
+                ssi_school_remedial_enrichment.school_remedial_enrichment_session_subject_teacher_group"
+    - step: "Create the employee of the subject teacher"
+      action: "create"
+      model: "hr.employee"
+      save_as: "subject_employee"
+      values:
+        name: "REM Subject Teacher Employee"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: subject_partner.id"
+        user_id: "REC: subject_user.id"
+    - step: "Create the subject teacher"
+      action: "create"
+      model: "school_teacher"
+      save_as: "subject_teacher"
+      values:
+        name: "REM Subject Teacher"
+        code: "EVAL: 'REMTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: subject_employee.id"
+    - step: "Create the home address of the homeroom teacher"
+      action: "create"
+      model: "res.partner"
+      save_as: "homeroom_partner"
+      values:
+        name: "REM Homeroom Teacher Home Address"
+    - step: "Create the employee of the homeroom teacher"
+      action: "create"
+      model: "hr.employee"
+      save_as: "homeroom_employee"
+      values:
+        name: "REM Homeroom Teacher Employee"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: homeroom_partner.id"
+    - step: "Create the homeroom teacher"
+      action: "create"
+      model: "school_teacher"
+      save_as: "homeroom_teacher"
+      values:
+        name: "REM Homeroom Teacher"
+        code: "EVAL: 'REMTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: homeroom_employee.id"
+    - step: "Create the user REM Other Teacher User"
+      action: "create"
+      model: "res.users"
+      save_as: "other_user"
+      values:
+        name: "REM Other Teacher User"
+        login: "EVAL: 'rem_other_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF:
+                ssi_school_remedial_enrichment.school_remedial_enrichment_session_user_group"
+              - "REF:
+                ssi_school_remedial_enrichment.school_remedial_enrichment_session_subject_teacher_group"
+    - step: "Create the user REM Company User"
+      action: "create"
+      model: "res.users"
+      save_as: "company_user"
+      values:
+        name: "REM Company User"
+        login: "EVAL: 'rem_company_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF:
+                ssi_school_remedial_enrichment.school_remedial_enrichment_session_viewer_group"
+              - "REF:
+                ssi_school_remedial_enrichment.school_remedial_enrichment_session_company_group"
+    - step: "Create the homeroom led by the homeroom teacher"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        teacher_id: "REC: homeroom_teacher.id"
+    - step: "Create the teaching assignment of the subject teacher"
+      action: "create"
+      model: "school_teaching_assignment"
+      save_as: "assignment"
+      values:
+        teacher_id: "REC: subject_teacher.id"
+        academic_term_id: "REC: academic_term.id"
+    - step: "Create the main teaching line of the subject in the homeroom"
+      action: "create"
+      model: "school_teaching_assignment_line"
+      save_as: "teaching_line"
+      values:
+        assignment_id: "REC: assignment.id"
+        homeroom_id: "REC: homeroom.id"
+        subject_id: "REC: subject.id"
+        role: "main"
+        weekly_hours: 4
+    - step: "Create the main teaching line of the other subject"
+      action: "create"
+      model: "school_teaching_assignment_line"
+      save_as: "teaching_line_b"
+      values:
+        assignment_id: "REC: assignment.id"
+        homeroom_id: "REC: homeroom.id"
+        subject_id: "REC: subject_b.id"
+        role: "main"
+        weekly_hours: 4
+    - step: "Create the contact of student 1"
+      action: "create"
+      model: "res.partner"
+      save_as: "student_contact_1"
+      values:
+        name: "REM Student Contact 1"
+    - step: "Create student 1"
+      action: "create"
+      model: "school_student"
+      save_as: "student_1"
+      values:
+        name: "REM Student 1"
+        code: "EVAL: 'REMST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: student_contact_1.id"
+        school_id: "REC: school.id"
+    - step: "Create the enrollment of student 1 in the homeroom"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_1"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        homeroom_id: "REC: homeroom.id"
+        student_id: "REC: student_1.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Confirm the enrollment of student 1"
+      action: "call"
+      target: "enrollment_1"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the enrollment of student 1, which opens it"
+      action: "call"
+      target: "enrollment_1"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create the report card of student 1"
+      action: "create"
+      model: "school_report_card"
+      save_as: "card_1"
+      values:
+        enrollment_id: "REC: enrollment_1.id"
+        type_id: "REC: mid_type.id"
+        print_date: 2026-12-20
+        print_city: "Jakarta"
+        user_id: "REF: base.user_admin"
+    - step: "Generate the lines of the report card of student 1"
+      action: "call"
+      target: "card_1"
+      method: "action_generate_lines"
+      as_user: "base.user_admin"
+      refresh: true
+    - step: "Create the contact of student 2"
+      action: "create"
+      model: "res.partner"
+      save_as: "student_contact_2"
+      values:
+        name: "REM Student Contact 2"
+    - step: "Create student 2"
+      action: "create"
+      model: "school_student"
+      save_as: "student_2"
+      values:
+        name: "REM Student 2"
+        code: "EVAL: 'REMST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: student_contact_2.id"
+        school_id: "REC: school.id"
+    - step: "Create the enrollment of student 2 in the homeroom"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_2"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        homeroom_id: "REC: homeroom.id"
+        student_id: "REC: student_2.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Confirm the enrollment of student 2"
+      action: "call"
+      target: "enrollment_2"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the enrollment of student 2, which opens it"
+      action: "call"
+      target: "enrollment_2"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create the report card of student 2"
+      action: "create"
+      model: "school_report_card"
+      save_as: "card_2"
+      values:
+        enrollment_id: "REC: enrollment_2.id"
+        type_id: "REC: mid_type.id"
+        print_date: 2026-12-20
+        print_city: "Jakarta"
+        user_id: "REF: base.user_admin"
+    - step: "Generate the lines of the report card of student 2"
+      action: "call"
+      target: "card_2"
+      method: "action_generate_lines"
+      as_user: "base.user_admin"
+      refresh: true
+    - step: "Create the contact of student 3"
+      action: "create"
+      model: "res.partner"
+      save_as: "student_contact_3"
+      values:
+        name: "REM Student Contact 3"
+    - step: "Create student 3"
+      action: "create"
+      model: "school_student"
+      save_as: "student_3"
+      values:
+        name: "REM Student 3"
+        code: "EVAL: 'REMST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: student_contact_3.id"
+        school_id: "REC: school.id"
+    - step: "Create the enrollment of student 3 in the homeroom"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_3"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        homeroom_id: "REC: homeroom.id"
+        student_id: "REC: student_3.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Confirm the enrollment of student 3"
+      action: "call"
+      target: "enrollment_3"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the enrollment of student 3, which opens it"
+      action: "call"
+      target: "enrollment_3"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create the report card of student 3"
+      action: "create"
+      model: "school_report_card"
+      save_as: "card_3"
+      values:
+        enrollment_id: "REC: enrollment_3.id"
+        type_id: "REC: mid_type.id"
+        print_date: 2026-12-20
+        print_city: "Jakarta"
+        user_id: "REF: base.user_admin"
+    - step: "Generate the lines of the report card of student 3"
+      action: "call"
+      target: "card_3"
+      method: "action_generate_lines"
+      as_user: "base.user_admin"
+      refresh: true
+    - step: "Find the line of subject in the card 1"
+      action: "search"
+      model: "school_report_card_line"
+      domain:
+        - ["report_card_id", "=", "REC: card_1.id"]
+        - ["subject_id", "=", "REC: subject.id"]
+      save_as: "line_1a"
+      expect_count: 1
+    - step: "Score the line line_1a with 60, below the minimum score of 70"
+      action: "write"
+      target: "line_1a"
+      values:
+        final_score: 60.0
+        is_scored: true
+    - step: "Find the line of subject in the card 2"
+      action: "search"
+      model: "school_report_card_line"
+      domain:
+        - ["report_card_id", "=", "REC: card_2.id"]
+        - ["subject_id", "=", "REC: subject.id"]
+      save_as: "line_2a"
+      expect_count: 1
+    - step: "Score the line line_2a with 60, below the minimum score of 70"
+      action: "write"
+      target: "line_2a"
+      values:
+        final_score: 60.0
+        is_scored: true
+    - step: "Find the line of subject in the card 3"
+      action: "search"
+      model: "school_report_card_line"
+      domain:
+        - ["report_card_id", "=", "REC: card_3.id"]
+        - ["subject_id", "=", "REC: subject.id"]
+      save_as: "line_3a"
+      expect_count: 1
+    - step: "Score the line line_3a with 60, below the minimum score of 70"
+      action: "write"
+      target: "line_3a"
+      values:
+        final_score: 60.0
+        is_scored: true
+    - step: "Find the line of subject_b in the card 1"
+      action: "search"
+      model: "school_report_card_line"
+      domain:
+        - ["report_card_id", "=", "REC: card_1.id"]
+        - ["subject_id", "=", "REC: subject_b.id"]
+      save_as: "line_1b"
+      expect_count: 1
+    - step: "Score the line line_1b with 60, below the minimum score of 70"
+      action: "write"
+      target: "line_1b"
+      values:
+        final_score: 60.0
+        is_scored: true
+    - step: "Create the cancel reason"
+      action: "create"
+      model: "base.cancel_reason"
+      save_as: "cancel_reason"
+      values:
+        name: "REM Cancel Reason"
+        code: "EVAL: 'REMCR%d' % env['base.cancel_reason'].search_count([])"
+    - step: "Create rem_1 from the line line_1a"
+      action: "create"
+      model: "school_remedial"
+      save_as: "rem_1"
+      values:
+        report_card_line_id: "REC: line_1a.id"
+        user_id: "REF: base.user_admin"
+    - step: "Confirm rem_1"
+      action: "call"
+      target: "rem_1"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve rem_1, which opens it"
+      action: "call"
+      target: "rem_1"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create rem_2 from the line line_2a"
+      action: "create"
+      model: "school_remedial"
+      save_as: "rem_2"
+      values:
+        report_card_line_id: "REC: line_2a.id"
+        user_id: "REF: base.user_admin"
+    - step: "Confirm rem_2"
+      action: "call"
+      target: "rem_2"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve rem_2, which opens it"
+      action: "call"
+      target: "rem_2"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create rem_3 from the line line_3a"
+      action: "create"
+      model: "school_remedial"
+      save_as: "rem_3"
+      values:
+        report_card_line_id: "REC: line_3a.id"
+        user_id: "REF: base.user_admin"
+    - step: "Create rem_4 from the line line_1b"
+      action: "create"
+      model: "school_remedial"
+      save_as: "rem_4"
+      values:
+        report_card_line_id: "REC: line_1b.id"
+        user_id: "REF: base.user_admin"
+    - step: "Confirm rem_4"
+      action: "call"
+      target: "rem_4"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve rem_4, which opens it"
+      action: "call"
+      target: "rem_4"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create enr_1 from the line line_1a"
+      action: "create"
+      model: "school_enrichment"
+      save_as: "enr_1"
+      values:
+        report_card_line_id: "REC: line_1a.id"
+        user_id: "REF: base.user_admin"
+        challenge: "Write a short research paper"
+    - step: "Confirm enr_1"
+      action: "call"
+      target: "enr_1"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve enr_1, which opens it"
+      action: "call"
+      target: "enr_1"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create enr_2 from the line line_2a"
+      action: "create"
+      model: "school_enrichment"
+      save_as: "enr_2"
+      values:
+        report_card_line_id: "REC: line_2a.id"
+        user_id: "REF: base.user_admin"
+        challenge: "Write a short research paper"
+    - step: "Confirm enr_2"
+      action: "call"
+      target: "enr_2"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve enr_2, which opens it"
+      action: "call"
+      target: "enr_2"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create enr_3 from the line line_3a"
+      action: "create"
+      model: "school_enrichment"
+      save_as: "enr_3"
+      values:
+        report_card_line_id: "REC: line_3a.id"
+        user_id: "REF: base.user_admin"
+        challenge: "Write a short research paper"
+
+scenarios:
+  - name: "Session - Fill participants of a remedial session"
+    steps:
+      - step: "Create the remedial session of the subject"
+        action: "create"
+        model: "school_remedial_enrichment_session"
+        save_as: "session"
+        values:
+          session_type: "remedial"
+          academic_term_id: "REC: academic_term.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: subject_teacher.id"
+          date: 2026-12-10
+          time_start: 8.0
+          time_end: 9.5
+          location: "Room 1"
+          user_id: "REF: base.user_admin"
+
+      - step: "The session is a draft without attendance"
+        action: "assert"
+        target: "session"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+          attendee_count:
+            type: "value"
+            expected: 0
+
+      - step: "Fill the participants"
+        action: "call"
+        target: "session"
+        method: "action_fill_participants"
+        as_user: "base.user_admin"
+
+      - step: "The two open remedials of the subject are the participants"
+        action: "search"
+        model: "school_remedial_enrichment_session_attendance"
+        domain:
+          - ["session_id", "=", "REC: session.id"]
+        save_as: "found_attendances"
+        expect_count: 2
+
+      - step: "The open remedial of the first student is a participant"
+        action: "search"
+        model: "school_remedial_enrichment_session_attendance"
+        domain:
+          - ["session_id", "=", "REC: session.id"]
+          - ["remedial_id", "=", "REC: rem_1.id"]
+        save_as: "found_rem_1"
+        expect_count: 1
+
+      - step: "The open remedial of the second student is a participant"
+        action: "search"
+        model: "school_remedial_enrichment_session_attendance"
+        domain:
+          - ["session_id", "=", "REC: session.id"]
+          - ["remedial_id", "=", "REC: rem_2.id"]
+        save_as: "found_rem_2"
+        expect_count: 1
+
+      - step: "The draft remedial of the subject is not a participant"
+        action: "search"
+        model: "school_remedial_enrichment_session_attendance"
+        domain:
+          - ["session_id", "=", "REC: session.id"]
+          - ["remedial_id", "=", "REC: rem_3.id"]
+        save_as: "found_rem_3"
+        expect_count: 0
+
+      - step: "The remedial of the other subject is not a participant"
+        action: "search"
+        model: "school_remedial_enrichment_session_attendance"
+        domain:
+          - ["session_id", "=", "REC: session.id"]
+          - ["remedial_id", "=", "REC: rem_4.id"]
+        save_as: "found_rem_4"
+        expect_count: 0
+
+      - step: "Fill the participants again"
+        action: "call"
+        target: "session"
+        method: "action_fill_participants"
+        as_user: "base.user_admin"
+
+      - step: "No participant is added twice"
+        action: "search"
+        model: "school_remedial_enrichment_session_attendance"
+        domain:
+          - ["session_id", "=", "REC: session.id"]
+        save_as: "found_again"
+        expect_count: 2
+
+  - name: "Session - Fill participants of an enrichment session"
+    steps:
+      - step: "Create the enrichment session of the subject"
+        action: "create"
+        model: "school_remedial_enrichment_session"
+        save_as: "session"
+        values:
+          session_type: "enrichment"
+          academic_term_id: "REC: academic_term.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: subject_teacher.id"
+          date: 2026-12-10
+          time_start: 10.0
+          time_end: 11.0
+          user_id: "REF: base.user_admin"
+
+      - step: "Fill the participants"
+        action: "call"
+        target: "session"
+        method: "action_fill_participants"
+        as_user: "base.user_admin"
+
+      - step: "The two open enrichments of the subject are the participants"
+        action: "search"
+        model: "school_remedial_enrichment_session_attendance"
+        domain:
+          - ["session_id", "=", "REC: session.id"]
+          - ["enrichment_id", "!=", false]
+        save_as: "found_enrichments"
+        expect_count: 2
+
+      - step: "The draft enrichment is not a participant"
+        action: "search"
+        model: "school_remedial_enrichment_session_attendance"
+        domain:
+          - ["session_id", "=", "REC: session.id"]
+          - ["enrichment_id", "=", "REC: enr_3.id"]
+        save_as: "found_enr_3"
+        expect_count: 0
+
+      - step: "No remedial is a participant of an enrichment session"
+        action: "search"
+        model: "school_remedial_enrichment_session_attendance"
+        domain:
+          - ["session_id", "=", "REC: session.id"]
+          - ["remedial_id", "!=", false]
+        save_as: "found_remedials"
+        expect_count: 0
+
+  - name: "Session - Record the attendance of each participant"
+    steps:
+      - step: "Create the remedial session of the subject"
+        action: "create"
+        model: "school_remedial_enrichment_session"
+        save_as: "session"
+        values:
+          session_type: "remedial"
+          academic_term_id: "REC: academic_term.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: subject_teacher.id"
+          date: 2026-12-10
+          time_start: 8.0
+          time_end: 9.5
+          user_id: "REF: base.user_admin"
+
+      - step: "Fill the participants"
+        action: "call"
+        target: "session"
+        method: "action_fill_participants"
+        as_user: "base.user_admin"
+
+      - step: "Both participants are present"
+        action: "assert"
+        target: "session"
+        asserts:
+          attendee_count:
+            type: "value"
+            expected: 2
+
+      - step: "Find the attendance of the first student"
+        action: "search"
+        model: "school_remedial_enrichment_session_attendance"
+        domain:
+          - ["session_id", "=", "REC: session.id"]
+          - ["remedial_id", "=", "REC: rem_1.id"]
+        save_as: "att_1"
+        expect_count: 1
+
+      - step: "Find the attendance of the second student"
+        action: "search"
+        model: "school_remedial_enrichment_session_attendance"
+        domain:
+          - ["session_id", "=", "REC: session.id"]
+          - ["remedial_id", "=", "REC: rem_2.id"]
+        save_as: "att_2"
+        expect_count: 1
+
+      - step: "The attendance takes the student of the remedial"
+        action: "assert"
+        target: "att_1"
+        asserts:
+          student_id:
+            type: "m2o"
+            expected: "REC: student_1"
+          attendance_state:
+            type: "value"
+            expected: "present"
+
+      - step: "The first student is sick"
+        action: "write"
+        target: "att_1"
+        values:
+          attendance_state: "sick"
+          note: "Fever"
+
+      - step: "Only one participant is counted as present"
+        action: "assert"
+        target: "session"
+        asserts:
+          attendee_count:
+            type: "value"
+            expected: 1
+
+      - step: "The second student is excused"
+        action: "write"
+        target: "att_2"
+        values:
+          attendance_state: "excused"
+
+      - step: "No participant is counted as present"
+        action: "assert"
+        target: "session"
+        asserts:
+          attendee_count:
+            type: "value"
+            expected: 0
+
+      - step: "The second student is absent"
+        action: "write"
+        target: "att_2"
+        values:
+          attendance_state: "absent"
+
+      - step: "The absent attendance is stored"
+        action: "assert"
+        target: "att_2"
+        asserts:
+          attendance_state:
+            type: "value"
+            expected: "absent"
+
+  - name: "Session - Invalid attendance and time are rejected"
+    steps:
+      - step: "Create the remedial session of the subject"
+        action: "create"
+        model: "school_remedial_enrichment_session"
+        save_as: "session"
+        values:
+          session_type: "remedial"
+          academic_term_id: "REC: academic_term.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: subject_teacher.id"
+          date: 2026-12-10
+          time_start: 8.0
+          time_end: 9.5
+          user_id: "REF: base.user_admin"
+
+      - step: "An enrichment cannot be added to a remedial session"
+        action: "create"
+        model: "school_remedial_enrichment_session_attendance"
+        values:
+          session_id: "REC: session.id"
+          enrichment_id: "REC: enr_1.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "does not follow the type of the session"
+
+      - step: "A remedial of another subject cannot be added"
+        action: "create"
+        model: "school_remedial_enrichment_session_attendance"
+        values:
+          session_id: "REC: session.id"
+          remedial_id: "REC: rem_4.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "another subject or academic term"
+
+      - step: "A remedial that is not on progress cannot be added"
+        action: "create"
+        model: "school_remedial_enrichment_session_attendance"
+        values:
+          session_id: "REC: session.id"
+          remedial_id: "REC: rem_3.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Only a document that is on progress"
+
+      - step: "Add the remedial of the first student once"
+        action: "create"
+        model: "school_remedial_enrichment_session_attendance"
+        save_as: "att_1"
+        values:
+          session_id: "REC: session.id"
+          remedial_id: "REC: rem_1.id"
+
+      - step: "The same remedial cannot be added twice"
+        action: "create"
+        model: "school_remedial_enrichment_session_attendance"
+        values:
+          session_id: "REC: session.id"
+          remedial_id: "REC: rem_1.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already a participant"
+
+      - step: "An end time before the start time is rejected"
+        action: "create"
+        model: "school_remedial_enrichment_session"
+        values:
+          session_type: "remedial"
+          academic_term_id: "REC: academic_term.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: subject_teacher.id"
+          date: 2026-12-10
+          time_start: 10.0
+          time_end: 9.0
+          user_id: "REF: base.user_admin"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "end time is not later than the start time"
+
+      - step: "An end time equal to the start time is rejected"
+        action: "write"
+        target: "session"
+        values:
+          time_end: 8.0
+        expect_error:
+          type: "ValidationError"
+          message_contains: "end time is not later than the start time"
+
+  - name: "Session - Confirm needs an attendance"
+    steps:
+      - step: "Create the remedial session of the subject"
+        action: "create"
+        model: "school_remedial_enrichment_session"
+        save_as: "session"
+        values:
+          session_type: "remedial"
+          academic_term_id: "REC: academic_term.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: subject_teacher.id"
+          date: 2026-12-10
+          time_start: 8.0
+          time_end: 9.5
+          user_id: "REF: base.user_admin"
+
+      - step: "A session without attendance cannot be confirmed"
+        action: "call"
+        target: "session"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains: "The session has no attendance line"
+
+  - name: "Session - Confirm, approve, reject, restart and cancel"
+    steps:
+      - step: "Create the remedial session of the subject"
+        action: "create"
+        model: "school_remedial_enrichment_session"
+        save_as: "session"
+        values:
+          session_type: "remedial"
+          academic_term_id: "REC: academic_term.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: subject_teacher.id"
+          date: 2026-12-10
+          time_start: 8.0
+          time_end: 9.5
+          user_id: "REF: base.user_admin"
+
+      - step: "Fill the participants"
+        action: "call"
+        target: "session"
+        method: "action_fill_participants"
+        as_user: "base.user_admin"
+
+      - step: "Confirm the session"
+        action: "call"
+        target: "session"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the session as the validator, which finishes it"
+        action: "call"
+        target: "session"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "Create the second session of the subject"
+        action: "create"
+        model: "school_remedial_enrichment_session"
+        save_as: "session_2"
+        values:
+          session_type: "remedial"
+          academic_term_id: "REC: academic_term.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: subject_teacher.id"
+          date: 2026-12-11
+          time_start: 8.0
+          time_end: 9.5
+          user_id: "REF: base.user_admin"
+
+      - step: "Fill the participants of the second session"
+        action: "call"
+        target: "session_2"
+        method: "action_fill_participants"
+        as_user: "base.user_admin"
+
+      - step: "Confirm the second session"
+        action: "call"
+        target: "session_2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Reject the second session"
+        action: "call"
+        target: "session_2"
+        method: "action_reject_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "reject"
+
+      - step: "Restart the rejected session"
+        action: "call"
+        target: "session_2"
+        method: "action_restart"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "Cancel the draft session via the wizard"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "session_2"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: cancel_reason.id"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+
+  - name: "Session - Record rules limit who sees the session"
+    steps:
+      - step: "Create the remedial session of the subject teacher"
+        action: "create"
+        model: "school_remedial_enrichment_session"
+        save_as: "session"
+        values:
+          session_type: "remedial"
+          academic_term_id: "REC: academic_term.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: subject_teacher.id"
+          date: 2026-12-10
+          time_start: 8.0
+          time_end: 9.5
+          user_id: "REF: base.user_admin"
+
+      - step: "The subject teacher of the session finds it"
+        action: "search"
+        model: "school_remedial_enrichment_session"
+        as_user: "subject_user"
+        domain:
+          - ["id", "=", "REC: session.id"]
+        save_as: "found_subject_user"
+        expect_count: 1
+
+      - step: "The company user finds it"
+        action: "search"
+        model: "school_remedial_enrichment_session"
+        as_user: "company_user"
+        domain:
+          - ["id", "=", "REC: session.id"]
+        save_as: "found_company_user"
+        expect_count: 1
+
+      - step: "Another subject teacher does not find it"
+        action: "search"
+        model: "school_remedial_enrichment_session"
+        as_user: "other_user"
+        domain:
+          - ["id", "=", "REC: session.id"]
+        save_as: "found_other_user"
+        expect_count: 0
