@@ -338,16 +338,21 @@ Solution: Fill the follow-up note, then finish the remedial again
 
     @api.model
     def _get_main_teacher(self, line):
-        """Return the main teacher of the subject in the homeroom.
+        """Return the main teacher of the subject of the student.
 
-        The teacher is taken from the running teaching assignment line
-        with the main role of the same homeroom, subject and academic
-        term as the report card line.
+        When the student takes the subject in a subject class group that
+        has a main teacher, that teacher is returned. Otherwise the
+        teacher is taken from the running teaching assignment line with
+        the main role of the same homeroom, subject and academic term as
+        the report card line.
 
         :param line: a ``school_report_card_line`` record
         :return: a ``school_teacher`` record, empty when no main
             teaching assignment line is found
         """
+        teacher = line._get_study_group_main_teacher()
+        if teacher:
+            return teacher
         assignment_line = (
             self.env["school_teaching_assignment_line"]
             .sudo()

@@ -15,8 +15,9 @@ class TestSchoolEnrichment(
 
     The scenarios take the data of the report card line, run the
     approval workflow without changing the score, reject a duplicate
-    active enrichment, require the result note, and check the record
-    rules.
+    active enrichment, require the result note, check the record
+    rules and take the teacher of the subject class group of the
+    student.
     """
 
     def test_school_enrichment(self):

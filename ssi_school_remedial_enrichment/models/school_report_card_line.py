@@ -64,6 +64,59 @@ class SchoolReportCardLine(models.Model):
             record.remedial_state = latest.state if latest else False
             record.remedial_final_score = latest.final_score if latest else 0.0
 
+    def _get_study_group_main_teacher(self):
+        """Return the main teacher of the subject class group of the line.
+
+        The group is the one named by the subject choice of the
+        enrollment of the report card, for the subject and the academic
+        term of the line. The teacher is taken from the running teaching
+        assignment line with the main role of that group, whose
+        assignment is neither terminated nor cancelled. The records are
+        read as the superuser, because the subject teacher cannot read
+        the report card header.
+
+        :return: a ``school_teacher`` record, empty when the student is
+            in no group or the group has no main teaching line
+        """
+        self.ensure_one()
+        choice = (
+            self.env["school_enrollment_subject"]
+            .sudo()
+            .search(
+                [
+                    (
+                        "enrollment_id",
+                        "=",
+                        self.sudo().report_card_id.enrollment_id.id,
+                    ),
+                    ("subject_id", "=", self.subject_id.id),
+                    ("study_group_id", "!=", False),
+                    (
+                        "study_group_id.academic_term_id",
+                        "=",
+                        self.academic_term_id.id,
+                    ),
+                ],
+                limit=1,
+            )
+        )
+        if not choice:
+            return self.env["school_teacher"]
+        assignment_line = (
+            self.env["school_teaching_assignment_line"]
+            .sudo()
+            .search(
+                [
+                    ("study_group_id", "=", choice.study_group_id.id),
+                    ("role", "=", "main"),
+                    ("ended", "=", False),
+                    ("assignment_id.state", "not in", ["terminate", "cancel"]),
+                ],
+                limit=1,
+            )
+        )
+        return assignment_line.teacher_id
+
     # The line has no name of its own, so the dropdown of a remedial
     # could only show ``school_report_card_line,<id>``. It shows the
     # student and the subject instead, and searches by both.

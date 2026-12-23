@@ -14,7 +14,8 @@ class TestSchoolRemedial(YamlTransactionCase):  # pylint: disable=too-few-public
     The scenarios take the data of the report card line, run the
     approval workflow, apply the three final score rules, limit the
     attempts, reject a duplicate active remedial, require the follow-up
-    note, check the record rules and save the company settings.
+    note, check the record rules, save the company settings and take
+    the teacher of the subject class group of the student.
     """
 
     def test_school_remedial(self):
