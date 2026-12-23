@@ -323,6 +323,80 @@ setup:
       values:
         name: "ENR Cancel Reason"
         code: "EVAL: 'ENRCR%d' % env['base.cancel_reason'].search_count([])"
+    - step: "Create the home address of the group teacher"
+      action: "create"
+      model: "res.partner"
+      save_as: "group_partner"
+      values:
+        name: "ENR Group Teacher Home Address"
+    - step: "Create the employee of the group teacher"
+      action: "create"
+      model: "hr.employee"
+      save_as: "group_employee"
+      values:
+        name: "ENR Group Teacher Employee"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: group_partner.id"
+    - step: "Create the group teacher"
+      action: "create"
+      model: "school_teacher"
+      save_as: "group_teacher"
+      values:
+        name: "ENR Group Teacher"
+        code: "EVAL: 'ENRGT%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: group_employee.id"
+    - step: "Create the curriculum with a choice rule for the subject"
+      action: "create"
+      model: "school_curriculum"
+      save_as: "curriculum"
+      values:
+        title: "ENR Curriculum"
+        school_id: "REC: school.id"
+        academic_year_id: "REC: academic_year.id"
+        grade_id: "REC: grade.id"
+        effective_start: 2026-07-01
+        effective_end: 2027-06-30
+        user_id: "REF: base.user_admin"
+        line_ids:
+          - - 0
+            - 0
+            - subject_id: "REC: subject.id"
+              grade_id: "REC: grade.id"
+              category_id: "REF: ssi_school_academic.school_subject_category_elective"
+              intracurricular_yearly_hours: 72
+              total_class: 1
+        category_rule_ids:
+          - - 0
+            - 0
+            - grade_id: "REC: grade.id"
+              category_id: "REF: ssi_school_academic.school_subject_category_elective"
+              rule_type: "choice"
+              selection_basis: "individual"
+              min_select: 0
+              max_select: 1
+    - step: "Find the choice rule"
+      action: "search"
+      model: "school_curriculum_category_rule"
+      domain:
+        - ["curriculum_id", "=", "REC: curriculum.id"]
+      save_as: "category_rule"
+      expect_count: 1
+    - step: "Create the subject class group of the subject"
+      action: "create"
+      model: "school_study_group"
+      save_as: "study_group"
+      values:
+        school_id: "REC: school.id"
+        academic_term_id: "REC: academic_term.id"
+        grade_id: "REC: grade.id"
+        subject_id: "REC: subject.id"
+    - step: "Create the teaching assignment of the group teacher"
+      action: "create"
+      model: "school_teaching_assignment"
+      save_as: "group_assignment"
+      values:
+        teacher_id: "REC: group_teacher.id"
+        academic_term_id: "REC: academic_term.id"
 
 scenarios:
   - name: "Enrichment - Create takes the data of the report card line"
@@ -681,3 +755,136 @@ scenarios:
           - ["id", "=", "REC: enr.id"]
         save_as: "found_other_user"
         expect_count: 0
+
+  - name: "Enrichment - Teacher of the subject class group of the student"
+    steps:
+      - step: "Put the student in the subject class group"
+        action: "create"
+        model: "school_enrollment_subject"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          category_rule_id: "REC: category_rule.id"
+          subject_id: "REC: subject.id"
+          study_group_id: "REC: study_group.id"
+      - step: "Create the main teaching line of the group"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "group_line"
+        values:
+          assignment_id: "REC: group_assignment.id"
+          study_group_id: "REC: study_group.id"
+          subject_id: "REC: subject.id"
+          role: "main"
+      - step: "Create the enrichment from the report card line"
+        action: "create"
+        model: "school_enrichment"
+        save_as: "doc"
+        values:
+          report_card_line_id: "REC: line.id"
+          user_id: "REF: base.user_admin"
+      - step: "The teacher is the main teacher of the group"
+        action: "assert"
+        target: "doc"
+        asserts:
+          teacher_id:
+            type: "m2o"
+            expected: "REC: group_teacher"
+
+  - name: "Enrichment - Student outside the group keeps the homeroom teacher"
+    steps:
+      - step: "Create the main teaching line of the group"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "group_line"
+        values:
+          assignment_id: "REC: group_assignment.id"
+          study_group_id: "REC: study_group.id"
+          subject_id: "REC: subject.id"
+          role: "main"
+      - step: "Create the enrichment from the report card line"
+        action: "create"
+        model: "school_enrichment"
+        save_as: "doc"
+        values:
+          report_card_line_id: "REC: line.id"
+          user_id: "REF: base.user_admin"
+      - step: "The teacher is the one of the homeroom"
+        action: "assert"
+        target: "doc"
+        asserts:
+          teacher_id:
+            type: "m2o"
+            expected: "REC: subject_teacher"
+
+  - name: "Enrichment - Group without a main teacher keeps the homeroom teacher"
+    steps:
+      - step: "Put the student in the subject class group"
+        action: "create"
+        model: "school_enrollment_subject"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          category_rule_id: "REC: category_rule.id"
+          subject_id: "REC: subject.id"
+          study_group_id: "REC: study_group.id"
+      - step: "Create the assistant teaching line of the group"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "group_line"
+        values:
+          assignment_id: "REC: group_assignment.id"
+          study_group_id: "REC: study_group.id"
+          subject_id: "REC: subject.id"
+          role: "assistant"
+      - step: "Create the enrichment from the report card line"
+        action: "create"
+        model: "school_enrichment"
+        save_as: "doc"
+        values:
+          report_card_line_id: "REC: line.id"
+          user_id: "REF: base.user_admin"
+      - step: "The teacher is the one of the homeroom"
+        action: "assert"
+        target: "doc"
+        asserts:
+          teacher_id:
+            type: "m2o"
+            expected: "REC: subject_teacher"
+
+  - name: "Enrichment - Ended group line keeps the homeroom teacher"
+    steps:
+      - step: "Put the student in the subject class group"
+        action: "create"
+        model: "school_enrollment_subject"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          category_rule_id: "REC: category_rule.id"
+          subject_id: "REC: subject.id"
+          study_group_id: "REC: study_group.id"
+      - step: "Create the main teaching line of the group"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "group_line"
+        values:
+          assignment_id: "REC: group_assignment.id"
+          study_group_id: "REC: study_group.id"
+          subject_id: "REC: subject.id"
+          role: "main"
+      - step: "End the teaching line of the group"
+        action: "write"
+        target: "group_line"
+        values:
+          ended: true
+      - step: "Create the enrichment from the report card line"
+        action: "create"
+        model: "school_enrichment"
+        save_as: "doc"
+        values:
+          report_card_line_id: "REC: line.id"
+          user_id: "REF: base.user_admin"
+      - step: "The teacher is the one of the homeroom"
+        action: "assert"
+        target: "doc"
+        asserts:
+          teacher_id:
+            type: "m2o"
+            expected: "REC: subject_teacher"

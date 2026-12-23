@@ -26,6 +26,15 @@ The rule, the maximum number of attempts and the enrichment threshold are set
 per company in the Settings screen, in the *Remedial & Enrichment* block of the
 School settings.
 
+Subject Teacher
+===============
+
+The teacher of a new remedial or enrichment is the main teacher of the subject
+of the student. When the student takes the subject in a subject class group,
+it is the main teacher of that group. When the student is in no group for the
+subject, or the group has no active main teacher, it is the main teacher of the
+subject in the homeroom.
+
 Enrichment
 ==========
 
