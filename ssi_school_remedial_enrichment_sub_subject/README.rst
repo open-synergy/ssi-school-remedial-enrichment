@@ -2,9 +2,9 @@
    :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
    :alt: License: AGPL-3
 
-===========================================
+============================================
 School Remedial and Enrichment - Sub Subject
-===========================================
+============================================
 
 Glue between School Remedial and Enrichment and School Academic - Sub Subject.
 It makes the remedials and enrichments of a subject that is split into sub
