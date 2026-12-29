@@ -9,6 +9,7 @@ setuptools.setup(
     version=version,
     install_requires=[
         'odoo14-addon-ssi_school_remedial_enrichment',
+        'odoo14-addon-ssi_school_remedial_enrichment_sub_subject',
     ],
     classifiers=[
         'Programming Language :: Python',
