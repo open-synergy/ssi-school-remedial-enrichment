@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_remedial_view_search" model="ir.ui.view">
+    <field name="name">school_remedial - search - sub subject</field>
+    <field name="model">school_remedial</field>
+    <field
+            name="inherit_id"
+            ref="ssi_school_remedial_enrichment.school_remedial_view_search"
+        />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='subject_id']" position="after">
+                <field name="sub_subject_id" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_remedial_view_tree" model="ir.ui.view">
+    <field name="name">school_remedial - tree - sub subject</field>
+    <field name="model">school_remedial</field>
+    <field
+            name="inherit_id"
+            ref="ssi_school_remedial_enrichment.school_remedial_view_tree"
+        />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='subject_id']" position="after">
+                <field name="sub_subject_id" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_remedial_view_form" model="ir.ui.view">
+    <field name="name">school_remedial - form - sub subject</field>
+    <field name="model">school_remedial</field>
+    <field
+            name="inherit_id"
+            ref="ssi_school_remedial_enrichment.school_remedial_view_form"
+        />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='subject_id']" position="after">
+                <field name="sub_subject_id" options="{'no_create': True}" />
+            </xpath>
+            <xpath expr="//field[@name='objective_ids']" position="attributes">
+                <attribute
+                        name="domain"
+                    >[('subject_id', '=', subject_id), ('sub_subject_id', '=', sub_subject_id)] if sub_subject_id else [('subject_id', '=', subject_id)]</attribute>
+            </xpath>
+        </data>
+    </field>
+</record>
+</odoo>
