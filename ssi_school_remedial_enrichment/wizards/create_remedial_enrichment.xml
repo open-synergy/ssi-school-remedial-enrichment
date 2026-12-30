@@ -29,6 +29,7 @@
                     <field name="student_id" />
                     <field name="homeroom_id" />
                     <field name="subject_id" />
+                    <field name="sub_subject_id" />
                     <field name="final_score" />
                     <field name="minimum_score" />
                 </tree>
@@ -39,6 +40,7 @@
                         <field name="student_id" />
                         <field name="homeroom_id" />
                         <field name="subject_id" />
+                        <field name="sub_subject_id" />
                         <field name="final_score" />
                         <field name="minimum_score" />
                     </group>

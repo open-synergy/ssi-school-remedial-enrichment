@@ -3,7 +3,7 @@
 // License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 odoo.define(
-    "ssi_school_remedial_enrichment_sub_subject.create_remedial_enrichment_tour",
+    "ssi_school_remedial_enrichment.create_remedial_enrichment_sub_subject_tour",
     function (require) {
         "use strict";
 
@@ -11,7 +11,7 @@ odoo.define(
 
         // IK: docs/create_remedial_enrichment/02-create-sub-subject-documents.md
         tour.register(
-            "ssi_school_remedial_enrichment_sub_subject_create_sub_subject_documents",
+            "ssi_school_remedial_enrichment_create_remedial_enrichment_create_sub_subject_documents",
             {test: true, url: "/web"},
             [
                 // Flow 1 -- Open the Create from Report Card menu.

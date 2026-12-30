@@ -21,7 +21,9 @@ class CreateRemedialEnrichment(models.TransientModel):
     score reaches the enrichment threshold set on the company. Lines
     without a minimum score, not yet scored, or of a cancelled report
     card are not proposed, and neither are lines whose student already
-    has an active document of the same type for the subject and term.
+    has an active document of the same type for the subject, sub
+    subject and term. A subject split into sub subjects gets one
+    proposal per sub subject.
     The user ticks the proposals and the wizard makes the documents in
     draft. The scores of the report card are never written.
     """
@@ -122,17 +124,16 @@ class CreateRemedialEnrichment(models.TransientModel):
         """Create a draft document for each ticked proposal.
 
         A proposal whose student already has an active document of the
-        same type for the subject and the term is skipped, so running
-        the wizard again never makes a duplicate.
+        same type for the subject, sub subject and term is skipped.
 
         Side effect: creates ``school_remedial`` and
         ``school_enrichment`` records in draft.
 
         :return: an ``ir.actions.act_window`` dict listing the new
             documents
-        :raises UserError: when no proposal is ticked, when a subject
-            has no main teacher, or when every ticked proposal already
-            has an active document
+        :raises UserError: when no proposal is ticked, when a subject or
+            sub subject has no main teacher, or when every ticked proposal
+            already has an active document
         """
         self.ensure_one()
         selected = self.line_ids.filtered("selected")
@@ -149,15 +150,22 @@ class CreateRemedialEnrichment(models.TransientModel):
         created = {model: self.env[model] for model in DOCUMENT_MODELS.values()}
         for row in selected:
             line = row.report_card_line_id
+            sub_subject = row.sub_subject_id
             model = DOCUMENT_MODELS[row.document_type]
-            pair = (line.student_id.id, line.subject_id.id)
-            if pair in active[row.document_type]:
+            key = (line.student_id.id, line.subject_id.id, sub_subject.id)
+            if key in active[row.document_type]:
                 continue
-            if not self.env[model]._get_main_teacher(line):
+            if sub_subject:
+                teacher = line._get_sub_subject_main_teacher(sub_subject)
+                missing = sub_subject
+            else:
+                teacher = self.env[model]._get_main_teacher(line)
+                missing = line.subject_id
+            if not teacher:
                 self._raise_error(
                     _("Create documents"),
                     _("The subject %s has no main teacher in the homeroom")
-                    % (line.subject_id.display_name,),
+                    % (missing.display_name,),
                     _(
                         "Add the main teacher in the teaching assignment, "
                         "then create the documents again"
@@ -168,7 +176,7 @@ class CreateRemedialEnrichment(models.TransientModel):
                 .with_user(self.env.uid)
                 .create(self._prepare_document_values(row))
             )
-            active[row.document_type].add(pair)
+            active[row.document_type].add(key)
             created[model] |= document
         result_model = "school_remedial"
         if not created[result_model]:
@@ -211,14 +219,15 @@ Solution: %s
         raise UserError(error_message)
 
     def _get_active_pairs(self, model):
-        """Return the student and subject pairs that have an active document.
+        """Return the keys of the documents that are active.
 
-        A document is active when it is neither cancelled nor
-        rejected. Only the documents of the academic term of the
-        wizard are searched.
+        A document is active when it is neither cancelled nor rejected.
+        Only the documents of the academic term of the wizard are
+        searched.
 
         :param str model: ``school_remedial`` or ``school_enrichment``
-        :return: set of ``(student id, subject id)`` tuples
+        :return: set of ``(student id, subject id, sub subject id)``
+            tuples, the last one False without a sub subject
         :rtype: set
         """
         self.ensure_one()
@@ -232,7 +241,10 @@ Solution: %s
                 ]
             )
         )
-        return {(doc.student_id.id, doc.subject_id.id) for doc in documents}
+        return {
+            (doc.student_id.id, doc.subject_id.id, doc.sub_subject_id.id)
+            for doc in documents
+        }
 
     def _get_enrichment_threshold(self, line):
         """Return the score from which a line earns an enrichment.
@@ -274,10 +286,12 @@ Solution: %s
     def _prepare_proposal_values(self):
         """Build the values of the proposal lines.
 
-        A line under its minimum score gets a remedial, a line from
-        its enrichment threshold gets an enrichment, and lines in
-        between get nothing. Lines whose student already has an active
-        document of that type for the subject are left out.
+        A line under its minimum score gets a remedial, a line from its
+        enrichment threshold gets an enrichment, and lines in between get
+        nothing. A subject split into sub subjects with main teachers
+        gets one proposal per sub subject. Proposals whose student
+        already has an active document for the same sub subject are left
+        out.
 
         :return: list of value dicts of ``create_remedial_enrichment_line``
         :rtype: list
@@ -298,26 +312,35 @@ Solution: %s
                 doc_type = "enrichment"
             else:
                 continue
-            pair = (line.student_id.id, line.subject_id.id)
-            if doc_type not in wanted or pair in active[doc_type]:
+            if doc_type not in wanted:
                 continue
-            result.append(
-                {
-                    "wizard_id": self.id,
-                    "report_card_line_id": line.id,
-                    "document_type": doc_type,
-                }
-            )
+            sub_ids = line._get_main_sub_subjects().ids or [False]
+            for sub_id in sub_ids:
+                key = (line.student_id.id, line.subject_id.id, sub_id)
+                if key in active[doc_type]:
+                    continue
+                result.append(
+                    {
+                        "wizard_id": self.id,
+                        "report_card_line_id": line.id,
+                        "document_type": doc_type,
+                        "sub_subject_id": sub_id,
+                    }
+                )
         return result
 
     def _prepare_document_values(self, row):
         """Build the values of the document made for a proposal line.
 
-        Extension point. The student, the scores and the teacher are
-        taken from the report card line by the document itself.
+        Extension point. The sub subject is taken from the proposal; the
+        student, the scores and the teacher are taken from the report
+        card line by the document itself.
 
         :param row: a ``create_remedial_enrichment_line`` record
         :return: dict of values of the new document
         :rtype: dict
         """
-        return {"report_card_line_id": row.report_card_line_id.id}
+        return {
+            "report_card_line_id": row.report_card_line_id.id,
+            "sub_subject_id": row.sub_subject_id.id,
+        }

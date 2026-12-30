@@ -16,6 +16,7 @@
             <xpath expr="//field[@name='name']" position="after">
                 <field name="student_id" />
                 <field name="subject_id" />
+                <field name="sub_subject_id" />
                 <field name="teacher_id" />
                 <field name="academic_term_id" />
             </xpath>
@@ -56,6 +57,7 @@
                 <field name="date" />
                 <field name="student_id" />
                 <field name="subject_id" />
+                <field name="sub_subject_id" />
                 <field name="academic_term_id" />
                 <field name="initial_score" />
                 <field name="final_score" />
@@ -82,6 +84,7 @@
                 <field name="homeroom_id" />
                 <field name="academic_term_id" />
                 <field name="subject_id" />
+                <field name="sub_subject_id" options="{'no_create': True}" />
                 <field name="initial_score" />
                 <field name="minimum_score" />
                 <field name="final_score" />
@@ -95,7 +98,7 @@
                         <field
                                 name="objective_ids"
                                 widget="many2many_tags"
-                                domain="[('subject_id', '=', subject_id)]"
+                                domain="[('subject_id', '=', subject_id), ('sub_subject_id', '=', sub_subject_id)] if sub_subject_id else [('subject_id', '=', subject_id)]"
                                 options="{'no_create': True}"
                             />
                     </group>

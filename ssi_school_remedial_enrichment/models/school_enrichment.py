@@ -20,7 +20,8 @@ class SchoolEnrichment(models.Model):
     from the report card line when the enrichment is created and never
     changes. An enrichment never changes any score: the score of the
     report card line is never written. Only one active enrichment may
-    exist for the same student, subject and academic term.
+    exist for the same student, subject, sub subject and academic
+    term.
     """
 
     _name = "school_enrichment"
@@ -173,6 +174,17 @@ class SchoolEnrichment(models.Model):
         compute_sudo=True,
         readonly=True,
         help="Subject of the selected report card line.",
+    )
+    sub_subject_id = fields.Many2one(
+        string="Sub Subject",
+        comodel_name="school_sub_subject",
+        ondelete="restrict",
+        domain="[('subject_id', '=', subject_id)]",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        help="Part of the subject the enrichment is made for. The main teacher of "
+        "that part gives the enrichment. Leave empty when the subject is not "
+        "split.",
     )
     homeroom_teacher_id = fields.Many2one(
         string="Homeroom Teacher",
@@ -346,9 +358,10 @@ Solution: Fill the result note, then finish the enrichment again
     def create(self, vals_list):
         """Create the enrichments and freeze the score of their lines.
 
-        The initial score is always copied from the report card line,
-        and the teacher is filled with the main teacher of the subject
-        when none is given.
+        The initial score is always copied from the report card line.
+        When no teacher is given, the teacher is filled with the main
+        teacher of the sub subject, if one is given, otherwise with the
+        main teacher of the subject.
 
         :param list vals_list: values of the enrichments to create.
         :return: the created enrichments
@@ -362,6 +375,13 @@ Solution: Fill the result note, then finish the enrichment again
                 .browse(vals["report_card_line_id"])
             )
             vals.update(self._prepare_frozen_values(line))
+            if vals.get("sub_subject_id") and not vals.get("teacher_id"):
+                sub_subject = (
+                    self.env["school_sub_subject"].sudo().browse(vals["sub_subject_id"])
+                )
+                teacher = line._get_sub_subject_main_teacher(sub_subject)
+                if teacher:
+                    vals["teacher_id"] = teacher.id
             if not vals.get("teacher_id"):
                 teacher = self._get_main_teacher(line)
                 if teacher:
@@ -401,22 +421,61 @@ Solution: Fill the result note, then finish the enrichment again
             self.initial_score = line.final_score
             self.teacher_id = self._get_main_teacher(line)
 
+    @api.onchange("report_card_line_id", "sub_subject_id")
+    def onchange_teacher_id(self):
+        """Fill the teacher of the sub subject or of the subject.
+
+        Without a sub subject of the subject of the line the main teacher
+        of the subject is used, as in the parent.
+        """
+        if not self.report_card_line_id:
+            return
+        line = self.report_card_line_id.sudo()
+        sub_subject = self.sub_subject_id.sudo()
+        if sub_subject and sub_subject.subject_id == line.subject_id:
+            self.teacher_id = line._get_sub_subject_main_teacher(sub_subject)
+        else:
+            self.teacher_id = self._get_main_teacher(line)
+
+    @api.constrains("sub_subject_id", "report_card_line_id")
+    def _check_sub_subject(self):
+        """Check that the sub subject belongs to the subject.
+
+        :raises ValidationError: when the sub subject belongs to another
+            subject than the report card line.
+        """
+        for record in self.sudo().filtered("sub_subject_id"):
+            if record.sub_subject_id.subject_id != record.subject_id:
+                error_message = (
+                    _(
+                        """
+Context: Save enrichment
+Database ID: %s
+Problem: The sub subject %s does not belong to the subject of the report card line.
+Solution: Choose a sub subject of the subject, or leave the sub subject empty
+"""
+                    )
+                    % (record.id, record.sub_subject_id.display_name)
+                )
+                raise ValidationError(error_message)
+
     @api.constrains(
         "report_card_line_id",
         "student_id",
         "subject_id",
+        "sub_subject_id",
         "academic_term_id",
         "state",
     )
     def _check_unique_active_enrichment(self):
-        """Check that a student has one active enrichment per subject.
+        """Check that a student has one active enrichment per sub subject.
 
-        An enrichment is active when it is neither cancelled nor
-        rejected. The check is made on the student, the subject and
-        the academic term of the report card line.
+        A document is active when it is neither cancelled nor rejected.
+        The check is made on the student, the subject, the sub subject
+        and the academic term of the report card line.
 
-        :raises ValidationError: when another active enrichment exists
-            for the same student, subject and academic term.
+        :raises ValidationError: when another active document exists for
+            the same student, subject, sub subject and academic term.
         """
         for record in self:
             if record.state in ("cancel", "reject"):
@@ -425,6 +484,7 @@ Solution: Fill the result note, then finish the enrichment again
                 ("id", "!=", record.id),
                 ("student_id", "=", record.student_id.id),
                 ("subject_id", "=", record.subject_id.id),
+                ("sub_subject_id", "=", record.sub_subject_id.id),
                 ("academic_term_id", "=", record.academic_term_id.id),
                 ("state", "not in", ("cancel", "reject")),
             ]

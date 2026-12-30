@@ -255,6 +255,6 @@ class TestUiCreateRemedialEnrichmentSubSubject(HttpSavepointCase):
         """
         self.start_tour(
             "/web",
-            "ssi_school_remedial_enrichment_sub_subject_create_sub_subject_documents",
+            "ssi_school_remedial_enrichment_create_remedial_enrichment_create_sub_subject_documents",  # noqa: B950
             login="admin",
         )

@@ -1,6 +1,6 @@
 # Create the Remedials and Enrichments of a Subject with Sub Subjects
 
-> **Module:** `ssi_school_remedial_enrichment_sub_subject`\
+> **Module:** `ssi_school_remedial_enrichment`\
 > **Model:** `create_remedial_enrichment`\
 > **Menu:** School > Classroom > Remedial & Enrichment > Create from Report Card\
 > **Actor:** user in group `User` (School Remedial) or `User` (School Enrichment)\
