@@ -53,6 +53,13 @@ class CreateRemedialEnrichmentLine(models.TransientModel):
         readonly=True,
         help="Subject of the report card line.",
     )
+    sub_subject_id = fields.Many2one(
+        string="Sub Subject",
+        comodel_name="school_sub_subject",
+        readonly=True,
+        help="Part of the subject the document is made for. Empty when "
+        "the subject is not split.",
+    )
     final_score = fields.Float(
         string="Final Score",
         related="report_card_line_id.final_score",

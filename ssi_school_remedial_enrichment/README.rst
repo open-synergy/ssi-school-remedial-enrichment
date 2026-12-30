@@ -79,10 +79,25 @@ the report card is never written. The Reporting menu holds the pivot and graph
 recap of the remedials and the enrichments by homeroom and subject, and the
 list of the remedials not completed yet.
 
+Sub Subjects
+============
+
+A subject that is split into sub subjects is handled per sub subject. Without
+sub subjects nothing changes.
+
+* A remedial and an enrichment can name a **Sub Subject** of their subject.
+  Its main teacher is taken from the subject class group of the student, or
+  from the homeroom.
+* The learning objectives of a remedial with a sub subject are limited to the
+  objectives of that sub subject.
+* A student may have one active document per sub subject, subject and term.
+* The wizard *Create from Report Card* proposes one document per sub subject.
+
 Work Instruction
 ================
 
 * `Create the Remedials and Enrichments from the Report Card <docs/create_remedial_enrichment/01-create-documents.md>`_
+* `Create the Remedials and Enrichments of a Subject with Sub Subjects <docs/create_remedial_enrichment/02-create-sub-subject-documents.md>`_
 * `Create a Remedial <docs/school_remedial/01-create.md>`_
 * `Confirm a Remedial <docs/school_remedial/02-confirm.md>`_
 * `Approve a Remedial <docs/school_remedial/03-approve.md>`_

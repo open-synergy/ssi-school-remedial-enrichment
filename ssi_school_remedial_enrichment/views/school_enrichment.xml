@@ -16,6 +16,7 @@
             <xpath expr="//field[@name='name']" position="after">
                 <field name="student_id" />
                 <field name="subject_id" />
+                <field name="sub_subject_id" />
                 <field name="teacher_id" />
                 <field name="academic_term_id" />
             </xpath>
@@ -51,6 +52,7 @@
                 <field name="date" />
                 <field name="student_id" />
                 <field name="subject_id" />
+                <field name="sub_subject_id" />
                 <field name="academic_term_id" />
                 <field name="initial_score" />
             </xpath>
@@ -75,6 +77,7 @@
                 <field name="homeroom_id" />
                 <field name="academic_term_id" />
                 <field name="subject_id" />
+                <field name="sub_subject_id" options="{'no_create': True}" />
                 <field name="initial_score" />
             </xpath>
             <xpath expr="//page[1]" position="before">
