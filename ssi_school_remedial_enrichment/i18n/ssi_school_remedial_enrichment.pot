@@ -141,8 +141,41 @@ msgid ""
 "\n"
 "Context: Save enrichment\n"
 "Database ID: %s\n"
+"Problem: The sub subject %s does not belong to the subject of the report card line.\n"
+"Solution: Choose a sub subject of the subject, or leave the sub subject empty\n"
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
+#: code:addons/ssi_school_remedial_enrichment/models/school_enrichment.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save enrichment\n"
+"Database ID: %s\n"
 "Problem: This student already has an active enrichment for this subject in this term\n"
 "Solution: Open the existing enrichment or cancel it before making a new one\n"
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
+#: code:addons/ssi_school_remedial_enrichment/models/school_remedial.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save remedial\n"
+"Database ID: %s\n"
+"Problem: A learning objective does not belong to the sub subject of the remedial.\n"
+"Solution: Choose learning objectives of the sub subject %s only\n"
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
+#: code:addons/ssi_school_remedial_enrichment/models/school_remedial.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save remedial\n"
+"Database ID: %s\n"
+"Problem: The sub subject %s does not belong to the subject of the report card line.\n"
+"Solution: Choose a sub subject of the subject, or leave the sub subject empty\n"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
@@ -1335,6 +1368,27 @@ msgid "On Progress"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_create_remedial_enrichment_line__sub_subject_id
+msgid ""
+"Part of the subject the document is made for. Empty when the subject is not "
+"split."
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__sub_subject_id
+msgid ""
+"Part of the subject the enrichment is made for. The main teacher of that "
+"part gives the enrichment. Leave empty when the subject is not split."
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__sub_subject_id
+msgid ""
+"Part of the subject the remedial is made for. The main teacher of that part "
+"gives the remedial. Leave empty when the subject is not split."
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__company_partner_id
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__company_partner_id
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial_enrichment_session__company_partner_id
@@ -1761,6 +1815,13 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_enrichment__student_id
 #: model:ir.model.fields,help:ssi_school_remedial_enrichment.field_school_remedial__student_id
 msgid "Student of the selected report card line."
+msgstr ""
+
+#. module: ssi_school_remedial_enrichment
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_create_remedial_enrichment_line__sub_subject_id
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_enrichment__sub_subject_id
+#: model:ir.model.fields,field_description:ssi_school_remedial_enrichment.field_school_remedial__sub_subject_id
+msgid "Sub Subject"
 msgstr ""
 
 #. module: ssi_school_remedial_enrichment
